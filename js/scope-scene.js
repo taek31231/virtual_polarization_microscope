@@ -13,6 +13,7 @@ const SVG = `
   <defs>
     <linearGradient id="scWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f4"/><stop offset="1" stop-color="#dde2e8"/></linearGradient>
     <linearGradient id="scCream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6f1e6"/><stop offset="1" stop-color="#d9cfbb"/></linearGradient>
+    <linearGradient id="scCreamV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1e6"/><stop offset="1" stop-color="#ddd4c2"/></linearGradient>
     <radialGradient id="scGlow"><stop offset="0" stop-color="#fff7c2"/><stop offset=".5" stop-color="#ffe680" stop-opacity=".5"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient>
     <filter id="scShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".25"/></filter>
   </defs>
@@ -40,109 +41,122 @@ const SVG = `
     <text id="sc-gapText" x="84" y="162" text-anchor="middle" class="sc-small">간격</text>
   </g>
 
-  <!-- 받침 -->
-  <path d="M96 650 L112 606 Q118 596 132 596 L520 596 Q536 596 540 608 L552 650z" fill="url(#scCream)" stroke="#8d8270" stroke-width="3"/>
-  <rect x="104" y="630" width="444" height="8" fill="#3a3f46" opacity=".75"/>
-  <ellipse cx="${TUBE_X}" cy="597" rx="40" ry="8" fill="#4a4f57" stroke="#2b2f35" stroke-width="2"/>
-  <ellipse id="sc-lamp" cx="${TUBE_X}" cy="597" rx="26" ry="5" fill="#fff6b0" opacity="0"/>
-  <circle id="sc-halo" cx="${TUBE_X}" cy="590" r="80" fill="url(#scGlow)" opacity="0" pointer-events="none"/>
+  <!-- 램프 하우징 (뒤쪽) -->
+  <rect x="530" y="596" width="78" height="50" rx="10" fill="#d9d1c0" stroke="#8d8270" stroke-width="3"/>
+  <g stroke="#a89c86" stroke-width="3"><path d="M560 606v30 M576 606v30 M592 606v30"/></g>
+  <!-- 받침 (상자형) -->
+  <rect x="92" y="592" width="456" height="58" rx="10" fill="url(#scCreamV)" stroke="#8d8270" stroke-width="3"/>
+  <rect x="98" y="634" width="444" height="7" fill="#3a3f46" opacity=".7"/>
+  <ellipse cx="${TUBE_X}" cy="593" rx="40" ry="8" fill="#4a4f57" stroke="#2b2f35" stroke-width="2"/>
+  <ellipse id="sc-lamp" cx="${TUBE_X}" cy="593" rx="26" ry="5" fill="#fff6b0" opacity="0"/>
+  <circle id="sc-halo" cx="${TUBE_X}" cy="586" r="80" fill="url(#scGlow)" opacity="0" pointer-events="none"/>
 
   <!-- 밝기 · 전원 -->
-  <g id="sc-dimDown" class="hot btn"><rect x="296" y="606" width="28" height="22" rx="5"/><text x="310" y="622" text-anchor="middle">−</text></g>
-  <g id="sc-dimmer"><circle cx="350" cy="617" r="13" fill="#3a3f46" stroke="#1e2226" stroke-width="2"/>
-    <line id="sc-dimNeedle" x1="350" y1="617" x2="350" y2="607" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"/></g>
-  <g id="sc-dimUp" class="hot btn"><rect x="376" y="606" width="28" height="22" rx="5"/><text x="390" y="622" text-anchor="middle">+</text></g>
-  <text x="350" y="646" text-anchor="middle" class="sc-small sc-onbase">밝기</text>
+  <g id="sc-dimDown" class="hot btn"><rect x="296" y="604" width="28" height="22" rx="5"/><text x="310" y="620" text-anchor="middle">−</text></g>
+  <g id="sc-dimmer"><circle cx="350" cy="615" r="13" fill="#3a3f46" stroke="#1e2226" stroke-width="2"/>
+    <line id="sc-dimNeedle" x1="350" y1="615" x2="350" y2="605" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"/></g>
+  <g id="sc-dimUp" class="hot btn"><rect x="376" y="604" width="28" height="22" rx="5"/><text x="390" y="620" text-anchor="middle">+</text></g>
+  <text x="350" y="645" text-anchor="middle" class="sc-small sc-onbase">밝기 조절</text>
   <g id="sc-power" class="hot">
-    <rect x="452" y="606" width="34" height="24" rx="4" fill="#2b2f35"/>
-    <rect id="sc-rocker" x="457" y="609" width="24" height="9" rx="2" fill="#c53b3b"/>
-    <circle id="sc-led" cx="500" cy="612" r="4" fill="#5a6068"/>
-    <rect class="hl" x="446" y="600" width="62" height="36" rx="6"/>
+    <rect x="452" y="604" width="34" height="24" rx="4" fill="#2b2f35"/>
+    <rect id="sc-rocker" x="457" y="607" width="24" height="9" rx="2" fill="#c53b3b"/>
+    <circle id="sc-led" cx="500" cy="610" r="4" fill="#5a6068"/>
+    <rect class="hl" x="446" y="598" width="62" height="36" rx="6"/>
   </g>
-  <text x="469" y="646" text-anchor="middle" class="sc-small sc-onbase">전원</text>
+  <text x="469" y="645" text-anchor="middle" class="sc-small sc-onbase">전원</text>
 
-  <!-- 집광기 · 편광기 -->
-  <rect x="${TUBE_X - 30}" y="540" width="60" height="22" rx="4" fill="#3a3f46"/>
-  <rect x="${TUBE_X - 40}" y="562" width="80" height="14" rx="4" fill="#6b7380"/>
-  <rect x="${TUBE_X - 36}" y="576" width="72" height="14" rx="3" fill="#2b2f35"/>
-  <g class="label"><rect x="${TUBE_X - 168}" y="562" width="108" height="24" rx="12"/><text x="${TUBE_X - 114}" y="579" text-anchor="middle" style="font-size:13px">편광기 P ↔</text></g>
+  <!-- 기둥 (뒤쪽, 곧게) -->
+  <rect x="420" y="150" width="72" height="444" rx="6" fill="url(#scCream)" stroke="#8d8270" stroke-width="3"/>
+  <!-- 집광기 · 하부 편광판 (기둥에 고정) -->
+  <rect x="${TUBE_X + 30}" y="552" width="112" height="12" fill="#9a9284" stroke="#7d7466" stroke-width="1.5"/>
+  <rect x="${TUBE_X - 30}" y="538" width="60" height="22" rx="4" fill="#3a3f46"/>
+  <rect x="${TUBE_X - 40}" y="560" width="80" height="12" rx="4" fill="#6b7380"/>
+  <rect x="${TUBE_X - 38}" y="572" width="76" height="14" rx="3" fill="#2b2f35"/>
+  <g stroke="#c6ccd3" stroke-width="1.5"><path d="M${TUBE_X - 30} 572v5 M${TUBE_X - 15} 572v4 M${TUBE_X} 572v6 M${TUBE_X + 15} 572v4 M${TUBE_X + 30} 572v5"/></g>
+  <g class="label"><rect x="34" y="566" width="196" height="24" rx="12"/><text x="132" y="583" text-anchor="middle" style="font-size:13px">하부 편광판(편광기) ↔</text></g>
 
-  <!-- 기둥 -->
-  <path d="M392 598 L410 470 Q420 330 384 210 L360 140 L318 152 L340 214 Q372 330 362 470 L350 598z" fill="url(#scCream)" stroke="#8d8270" stroke-width="3"/>
+  <!-- 조동 · 미동 나사 (기둥 옆, 재물대보다 아래) -->
+  <g id="sc-knobs">
+    <g id="sc-coarseKnob" class="hot">
+      <circle cx="456" cy="524" r="42" fill="#3a3f46" stroke="#1e2226" stroke-width="3"/>
+      <g id="sc-coarseMarks" stroke="#5d646d" stroke-width="3"><path d="M456 484V564 M416 524H496 M428 496L484 552 M484 496L428 552"/></g>
+      <circle class="hl" cx="456" cy="524" r="48"/>
+    </g>
+    <g id="sc-fineKnob" class="hot">
+      <circle cx="456" cy="524" r="20" fill="#5a616b" stroke="#1e2226" stroke-width="2.5"/>
+      <g id="sc-fineMarks" stroke="#8a929c" stroke-width="2"><path d="M456 506V542 M438 524H474"/></g>
+      <circle cx="456" cy="524" r="5" fill="#9aa2ad"/>
+    </g>
+  </g>
+  <text x="534" y="414" text-anchor="middle" class="sc-small" style="font-weight:700">조동나사</text>
+  <g id="sc-coarseUp" class="hot btn"><rect x="508" y="420" width="52" height="34" rx="7"/><text x="534" y="443" text-anchor="middle">▲</text></g>
+  <g id="sc-coarseDown" class="hot btn"><rect x="508" y="458" width="52" height="34" rx="7"/><text x="534" y="481" text-anchor="middle">▼</text></g>
+  <text x="534" y="512" text-anchor="middle" class="sc-small" style="font-weight:700">미동나사</text>
+  <g id="sc-fineUp" class="hot btn"><rect x="508" y="518" width="52" height="30" rx="7"/><text x="534" y="539" text-anchor="middle">▲</text></g>
+  <g id="sc-fineDown" class="hot btn"><rect x="508" y="550" width="52" height="30" rx="7"/><text x="534" y="571" text-anchor="middle">▼</text></g>
 
   <!-- 재물대 (높이에 따라 움직임) -->
   <g id="sc-stage">
-    <rect x="340" y="452" width="50" height="34" fill="#cfc6b3" stroke="#8d8270" stroke-width="2"/>
+    <rect x="392" y="446" width="30" height="30" fill="#cfc6b3" stroke="#8d8270" stroke-width="2"/>
     <g id="sc-stageHot" class="hot">
-      <ellipse cx="${TUBE_X}" cy="466" rx="170" ry="30" fill="#1e2226"/>
-      <ellipse cx="${TUBE_X}" cy="452" rx="170" ry="30" fill="#3a3f46" stroke="#1e2226" stroke-width="2"/>
+      <ellipse cx="${TUBE_X}" cy="466" rx="140" ry="27" fill="#1e2226"/>
+      <ellipse cx="${TUBE_X}" cy="452" rx="140" ry="27" fill="#3a3f46" stroke="#1e2226" stroke-width="2"/>
       <g id="sc-ticks"></g>
       <ellipse cx="${TUBE_X}" cy="452" rx="20" ry="5" fill="#141619"/>
       <ellipse id="sc-stageLight" cx="${TUBE_X}" cy="452" rx="20" ry="5" fill="#fff6b0" opacity="0"/>
       <g id="sc-slide" opacity="0">
-        <path d="M150 458 L400 458 L414 440 L164 440z" fill="#dff1f5" fill-opacity=".85" stroke="#8fb5bf" stroke-width="2"/>
-        <path d="M164 458 L196 458 L210 440 L178 440z" fill="#fbf3e3" stroke="#8fb5bf"/>
+        <path d="M168 458 L384 458 L398 440 L182 440z" fill="#dff1f5" fill-opacity=".85" stroke="#8fb5bf" stroke-width="2"/>
+        <path d="M182 458 L212 458 L226 440 L196 440z" fill="#fbf3e3" stroke="#8fb5bf"/>
         <ellipse id="sc-slideRock" cx="${TUBE_X + 10}" cy="449" rx="44" ry="7" fill="#c9b9a5"/>
         <path id="sc-slideCrack" d="M270 449 l18 -6 l12 4 M290 448 l-10 8" stroke="#222" stroke-width="2" fill="none" opacity="0"/>
       </g>
-      <path d="M128 448 l70 -6" stroke="#c6ccd3" stroke-width="5" stroke-linecap="round"/>
-      <path d="M432 448 l-70 -6" stroke="#c6ccd3" stroke-width="5" stroke-linecap="round"/>
-      <ellipse class="hl" cx="${TUBE_X}" cy="458" rx="182" ry="44"/>
+      <path d="M156 448 l60 -6" stroke="#c6ccd3" stroke-width="5" stroke-linecap="round"/>
+      <path d="M404 448 l-60 -6" stroke="#c6ccd3" stroke-width="5" stroke-linecap="round"/>
+      <ellipse class="hl" cx="${TUBE_X}" cy="458" rx="152" ry="42"/>
     </g>
+    <g class="name" transform="translate(${TUBE_X + 24} 490)"><line x1="40" y1="0" x2="30" y2="-12"/><rect width="104" height="22" rx="11"/><text x="52" y="16">회전 재물대</text></g>
   </g>
 
-  <!-- 조동 · 미동 나사 -->
-  <g id="sc-knobs">
-    <g id="sc-coarseKnob" class="hot">
-      <circle cx="430" cy="480" r="46" fill="#3a3f46" stroke="#1e2226" stroke-width="3"/>
-      <g id="sc-coarseMarks" stroke="#5d646d" stroke-width="3"><path d="M430 436V524 M386 480H474 M399 449L461 511 M461 449L399 511"/></g>
-      <circle class="hl" cx="430" cy="480" r="52"/>
-    </g>
-    <g id="sc-fineKnob" class="hot">
-      <circle cx="430" cy="480" r="22" fill="#5a616b" stroke="#1e2226" stroke-width="2.5"/>
-      <g id="sc-fineMarks" stroke="#8a929c" stroke-width="2"><path d="M430 460V500 M410 480H450"/></g>
-      <circle cx="430" cy="480" r="5" fill="#9aa2ad"/>
-    </g>
-  </g>
-  <text x="522" y="414" text-anchor="middle" class="sc-small" style="font-weight:700">조동</text>
-  <g id="sc-coarseUp" class="hot btn"><rect x="496" y="420" width="52" height="34" rx="7"/><text x="522" y="443" text-anchor="middle">▲</text></g>
-  <g id="sc-coarseDown" class="hot btn"><rect x="496" y="458" width="52" height="34" rx="7"/><text x="522" y="481" text-anchor="middle">▼</text></g>
-  <text x="522" y="514" text-anchor="middle" class="sc-small" style="font-weight:700">미동</text>
-  <g id="sc-fineUp" class="hot btn"><rect x="496" y="520" width="52" height="30" rx="7"/><text x="522" y="541" text-anchor="middle">▲</text></g>
-  <g id="sc-fineDown" class="hot btn"><rect x="496" y="554" width="52" height="30" rx="7"/><text x="522" y="575" text-anchor="middle">▼</text></g>
-
-  <!-- 경통 · 회전판 · 대물렌즈 -->
+  <!-- 대물렌즈 · 회전판 -->
   <g id="sc-objectives"></g>
   <path d="M${TUBE_X - 62} 334 L${TUBE_X + 62} 334 L${TUBE_X + 48} 304 L${TUBE_X - 48} 304z" fill="#4a5059" stroke="#22262b" stroke-width="2.5"/>
-  <rect x="${TUBE_X - 34}" y="150" width="68" height="156" fill="url(#scCream)" stroke="#8d8270" stroke-width="3"/>
-  <!-- 검판 슬롯 -->
-  <g id="sc-plateSlot" class="hot">
-    <rect x="${TUBE_X + 34}" y="262" width="26" height="16" rx="3" fill="#2b2f35"/>
-    <rect class="hl" x="${TUBE_X + 28}" y="254" width="38" height="32" rx="5"/>
-  </g>
-  <text x="${TUBE_X + 66}" y="296" class="sc-small">검판</text>
-  <!-- 분석기 슬라이더 -->
+  <!-- 중간 경통: 상부 편광판, 검판 홈 -->
+  <rect x="${TUBE_X - 34}" y="226" width="68" height="80" fill="url(#scCream)" stroke="#8d8270" stroke-width="3"/>
+  <path d="M${TUBE_X - 22} 294 l36 -10" stroke="#2b2f35" stroke-width="6" stroke-linecap="round"/>
   <g id="sc-analyzer" class="hot">
-    <rect x="${TUBE_X - 40}" y="206" width="12" height="28" fill="#2b2f35"/>
+    <rect x="${TUBE_X - 40}" y="238" width="12" height="28" fill="#2b2f35"/>
     <g id="sc-anaSlider">
-      <rect x="${TUBE_X - 110}" y="210" width="76" height="20" rx="3" fill="#30353c"/>
-      <rect x="${TUBE_X - 124}" y="204" width="18" height="32" rx="4" fill="#6b7380"/>
-      <text x="${TUBE_X - 74}" y="225" text-anchor="middle" style="font-size:13px;font-weight:700" fill="#fff">A</text>
+      <rect x="${TUBE_X - 110}" y="242" width="76" height="20" rx="3" fill="#30353c"/>
+      <rect x="${TUBE_X - 124}" y="236" width="18" height="32" rx="4" fill="#6b7380"/>
+      <text x="${TUBE_X - 74}" y="257" text-anchor="middle" style="font-size:13px;font-weight:700" fill="#fff">A</text>
     </g>
-    <rect class="hl" x="${TUBE_X - 132}" y="196" width="106" height="48" rx="6"/>
+    <rect class="hl" x="${TUBE_X - 132}" y="228" width="106" height="48" rx="6"/>
   </g>
-  <g class="label"><rect x="${TUBE_X - 196}" y="160" width="150" height="26" rx="13"/><text id="sc-anaLabel" x="${TUBE_X - 121}" y="178" text-anchor="middle" style="font-size:14px">분석기: 빠짐</text></g>
-  <!-- 머리 · 접안렌즈 -->
-  <path d="M${TUBE_X - 44} 156 L${TUBE_X + 44} 156 L${TUBE_X + 36} 112 L${TUBE_X - 36} 112z" fill="#e8e1d2" stroke="#8d8270" stroke-width="3"/>
-  <g transform="rotate(-30 ${TUBE_X - 10} 118)">
-    <rect x="${TUBE_X - 30}" y="18" width="34" height="100" rx="4" fill="#3a3f46" stroke="#1e2226" stroke-width="2.5"/>
-    <rect x="${TUBE_X - 36}" y="6" width="46" height="20" rx="5" fill="#22262b"/>
+  <g class="label"><rect x="14" y="200" width="214" height="26" rx="13"/><text id="sc-anaLabel" x="121" y="218" text-anchor="middle" style="font-size:13px">상부 편광판(분석기): 빠짐</text></g>
+  <!-- 팔 (기둥에서 앞으로) -->
+  <path d="M${TUBE_X - 44} 228 L${TUBE_X - 44} 158 Q${TUBE_X - 44} 140 ${TUBE_X - 26} 140 L492 140 L492 228z" fill="url(#scCream)" stroke="#8d8270" stroke-width="3"/>
+  <!-- 머리 · 접안렌즈 (30° 기울어진 쌍안) -->
+  <path d="M${TUBE_X - 40} 142 L${TUBE_X + 52} 142 L${TUBE_X + 42} 102 L${TUBE_X - 30} 102z" fill="#e8e1d2" stroke="#8d8270" stroke-width="3"/>
+  <g transform="rotate(-30 ${TUBE_X - 6} 108)">
+    <rect x="${TUBE_X - 26}" y="10" width="34" height="100" rx="4" fill="#3a3f46" stroke="#1e2226" stroke-width="2.5"/>
+    <rect x="${TUBE_X - 32}" y="-2" width="46" height="20" rx="5" fill="#22262b"/>
   </g>
-  <g transform="rotate(-30 ${TUBE_X + 14} 118)">
-    <rect x="${TUBE_X - 4}" y="22" width="34" height="96" rx="4" fill="#4a5059" stroke="#1e2226" stroke-width="2.5"/>
-    <rect x="${TUBE_X - 10}" y="10" width="46" height="20" rx="5" fill="#2b2f35"/>
+  <g transform="rotate(-30 ${TUBE_X + 20} 108)">
+    <rect x="${TUBE_X}" y="14" width="34" height="96" rx="4" fill="#4a5059" stroke="#1e2226" stroke-width="2.5"/>
+    <rect x="${TUBE_X - 6}" y="2" width="46" height="20" rx="5" fill="#2b2f35"/>
   </g>
   <path id="sc-beam" d="M${TUBE_X - 14} 452 L${TUBE_X + 14} 452 L${TUBE_X + 8} 400 L${TUBE_X - 8} 400z" fill="#fff3a6" opacity="0" pointer-events="none"/>
+
+  <!-- 부품 이름 -->
+  <g id="sc-names">
+    <g class="name" transform="translate(40 20)"><line x1="96" y1="11" x2="170" y2="30"/><rect width="96" height="22" rx="11"/><text x="48" y="16">접안렌즈</text></g>
+    <g class="name" transform="translate(316 60)"><line x1="0" y1="11" x2="-10" y2="60"/><rect width="60" height="22" rx="11"/><text x="30" y="16">경통</text></g>
+    <g class="name" transform="translate(350 306)"><line x1="0" y1="11" x2="-12" y2="8"/><rect width="64" height="22" rx="11"/><text x="32" y="16">회전판</text></g>
+    <g class="name" transform="translate(326 366)"><line x1="0" y1="11" x2="-26" y2="0"/><rect width="76" height="22" rx="11"/><text x="38" y="16">대물렌즈</text></g>
+    <g class="name" transform="translate(40 520)"><line x1="70" y1="11" x2="210" y2="28"/><rect width="70" height="22" rx="11"/><text x="35" y="16">집광기</text></g>
+    <g class="name" transform="translate(150 600)"><line x1="56" y1="4" x2="92" y2="-4"/><rect width="56" height="22" rx="11"/><text x="28" y="16">광원</text></g>
+  </g>
+  <g id="sc-namesBtn" class="hot btn" transform="translate(28 438)"><rect width="104" height="30" rx="7"/><text x="52" y="20" text-anchor="middle" style="font-size:13px" id="sc-namesTxt">이름 숨기기</text></g>
 
   <!-- 회전대 조작 -->
   <g transform="translate(40 664)">
@@ -184,7 +198,7 @@ export function initScope(root) {
       const a = (d + S.rot) * Math.PI / 180;
       const s = Math.sin(a);
       if (s < 0) continue; // 앞쪽 절반만
-      const x = TUBE_X + Math.cos(a) * 160, y = 452 + s * 26;
+      const x = TUBE_X + Math.cos(a) * 130, y = 452 + s * 23;
       const big = d % 90 === 0;
       html += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y - (big ? 9 : 5)}" stroke="${d === 0 ? '#ffd34d' : '#c6ccd3'}" stroke-width="${big ? 3 : 1.5}"/>`;
       if (big && s > 0.3) html += `<text x="${x}" y="${y - 12}" text-anchor="middle" style="font-size:11px" fill="#e6e9ee">${d}</text>`;
@@ -256,14 +270,14 @@ export function initScope(root) {
     $('sc-stageLight').setAttribute('opacity', lvl);
     $('sc-beam').setAttribute('opacity', lvl * 0.3);
     $('sc-led').setAttribute('fill', lvl ? '#4cd964' : '#5a6068');
-    $('sc-rocker').setAttribute('y', S.power ? 618 : 609);
+    $('sc-rocker').setAttribute('y', S.power ? 616 : 607);
     $('sc-rocker').setAttribute('fill', S.power ? '#3aa25a' : '#c53b3b');
-    $('sc-dimNeedle').setAttribute('transform', `rotate(${-120 + S.dim * 80} 350 617)`);
+    $('sc-dimNeedle').setAttribute('transform', `rotate(${-120 + S.dim * 80} 350 615)`);
 
     const sy = stageY(S.h);
     $('sc-stage').setAttribute('transform', `translate(0 ${sy - 452})`);
-    $('sc-coarseMarks').setAttribute('transform', `rotate(${S.h * 24} 430 480)`);
-    $('sc-fineMarks').setAttribute('transform', `rotate(${S.h * 240} 430 480)`);
+    $('sc-coarseMarks').setAttribute('transform', `rotate(${S.h * 24} 456 524)`);
+    $('sc-fineMarks').setAttribute('transform', `rotate(${S.h * 240} 456 524)`);
     $('sc-slide').setAttribute('opacity', S.onStage !== null ? 1 : 0);
     if (S.onStage !== null) $('sc-slideRock').setAttribute('fill', ROCKS[S.onStage].fill);
     $('sc-slideCrack').setAttribute('opacity', S.broken ? 1 : 0);
@@ -271,7 +285,7 @@ export function initScope(root) {
     drawObjectives();
 
     $('sc-anaSlider').setAttribute('transform', S.analyzer ? 'translate(62 0)' : '');
-    $('sc-anaLabel').textContent = S.analyzer ? '분석기: 넣음 (직교)' : '분석기: 빠짐 (개방)';
+    $('sc-anaLabel').textContent = S.analyzer ? '상부 편광판(분석기): 넣음' : '상부 편광판(분석기): 빠짐';
     $('sc-rotText').textContent = `회전대 ${Math.round(((S.rot % 360) + 360) % 360)}°`;
 
     // 옆에서 본 간격
@@ -354,7 +368,13 @@ export function initScope(root) {
     if (g) setObjective(+g.dataset.k);
   });
   $('sc-analyzer').addEventListener('click', toggleAnalyzer);
-  $('sc-plateSlot').addEventListener('click', () => okToast('검판(석고판)은 다음 버전에서 쓸 수 있어요.'));
+  let names = true;
+  $('sc-namesBtn').addEventListener('click', () => {
+    names = !names;
+    $('sc-names').style.display = names ? '' : 'none';
+    svg.querySelectorAll('#sc-stage .name').forEach(n => { n.style.display = names ? '' : 'none'; });
+    $('sc-namesTxt').textContent = names ? '이름 숨기기' : '부품 이름';
+  });
   $('sc-dimUp').addEventListener('click', () => { if (S.dim < 3) S.dim++; if (lit() && S.dim === 3) say('tooBright'); update(); });
   $('sc-dimDown').addEventListener('click', () => { if (S.dim > 0) S.dim--; update(); });
   $('sc-power').addEventListener('click', () => togglePower());

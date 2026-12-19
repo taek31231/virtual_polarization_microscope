@@ -100,3 +100,8 @@ dialog .sub { margin:0 0 12px; color:#4b5563; }
   .topbar h1 { display:none; }
   .actions #btnHelp { display:none; }
 }
+/* 부품 이름표 */
+.name rect { fill:#fffbe6; stroke:#c9a227; }
+.name text { font-size:13px; font-weight:700; fill:#5a4500; text-anchor:middle; }
+.name line { stroke:#c9a227; stroke-width:1.5; }
+.name { pointer-events:none; }

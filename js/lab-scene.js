@@ -4,7 +4,7 @@ import { S, update, LIGHT } from './state.js';
 import { ROCKS } from './thin-sections.js';
 import { say, okToast } from './feedback.js';
 
-const CORD_START = { x: 1060, y: 466 };
+const CORD_START = { x: 1084, y: 452 };
 const PLUG_HOME = { x: 812, y: 462 };
 const OUTLET = { x: 791, y: 401 };
 const NS = 'http://www.w3.org/2000/svg';

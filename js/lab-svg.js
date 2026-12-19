@@ -193,44 +193,43 @@ export const LAB_SVG = `
     <circle r="30" class="hl" style="stroke-width:3"/>
   </g>
 
-  <!-- ===== 편광현미경 ===== -->
+  <!-- ===== 편광현미경 (상자형 받침 · 뒤쪽 기둥 · 앞으로 나온 팔) ===== -->
   <g id="scope" class="hot">
-    <path class="hl" d="M836 478 L846 300 L880 80 L1000 80 L1080 300 L1086 478z" style="pointer-events:none"/>
-    <!-- 그림자 -->
-    <ellipse cx="955" cy="474" rx="130" ry="9" fill="#000" opacity=".25"/>
+    <path class="hl" d="M838 478 L838 118 L1092 118 L1092 478z" style="pointer-events:none"/>
+    <ellipse cx="960" cy="474" rx="128" ry="8" fill="#000" opacity=".25"/>
+    <!-- 램프 하우징 (뒤쪽) -->
+    <rect x="1046" y="420" width="40" height="44" rx="6" fill="#d9d1c0" stroke="#8d8270" stroke-width="2.5"/>
+    <g stroke="#a89c86" stroke-width="2"><path d="M1056 428v28 M1066 428v28 M1076 428v28"/></g>
     <!-- 받침 -->
-    <path d="M842 472 L852 438 Q856 430 866 430 L1052 430 Q1064 430 1066 440 L1072 472z" fill="url(#cream)" stroke="#8d8270" stroke-width="2.5"/>
-    <rect x="850" y="458" width="218" height="6" fill="#3a3f46" opacity=".75"/>
-    <!-- 광원 창 -->
-    <ellipse cx="920" cy="431" rx="26" ry="6" fill="#4a4f57" stroke="#2b2f35" stroke-width="2"/>
-    <ellipse id="lampSpot" cx="920" cy="431" rx="16" ry="4" fill="#fff6b0" opacity="0"/>
+    <rect x="846" y="430" width="212" height="42" rx="6" fill="url(#cream)" stroke="#8d8270" stroke-width="2.5"/>
+    <rect x="852" y="458" width="200" height="6" fill="#3a3f46" opacity=".75"/>
+    <ellipse cx="920" cy="431" rx="24" ry="5.5" fill="#4a4f57" stroke="#2b2f35" stroke-width="2"/>
+    <ellipse id="lampSpot" cx="920" cy="431" rx="15" ry="3.5" fill="#fff6b0" opacity="0"/>
+    <!-- 기둥 -->
+    <rect x="992" y="196" width="40" height="236" rx="4" fill="url(#cream)" stroke="#8d8270" stroke-width="2.5"/>
     <!-- 밝기 다이얼 / 스위치 -->
     <g id="dimmer" class="hot">
-      <ellipse cx="1012" cy="446" rx="13" ry="13" fill="#3a3f46" stroke="#1e2226" stroke-width="2"/>
-      <line id="dimmerNeedle" x1="1012" y1="446" x2="1012" y2="436" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"/>
-      <circle class="hl" cx="1012" cy="446" r="20"/>
+      <ellipse cx="1012" cy="446" rx="11" ry="11" fill="#3a3f46" stroke="#1e2226" stroke-width="2"/>
+      <line id="dimmerNeedle" x1="1012" y1="446" x2="1012" y2="437" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"/>
+      <circle class="hl" cx="1012" cy="446" r="18"/>
     </g>
     <g id="powerSwitch" class="hot">
-      <rect x="1040" y="438" width="18" height="16" rx="3" fill="#2b2f35"/>
-      <rect id="rocker" x="1043" y="440" width="12" height="7" rx="2" fill="#c53b3b"/>
-      <circle id="powerLed" cx="1049" cy="425" r="3" fill="#5a6068"/>
-      <rect class="hl" x="1032" y="414" width="34" height="46" rx="5"/>
+      <rect x="1034" y="438" width="18" height="16" rx="3" fill="#2b2f35"/>
+      <rect id="rocker" x="1037" y="440" width="12" height="7" rx="2" fill="#c53b3b"/>
+      <circle id="powerLed" cx="1043" cy="426" r="3" fill="#5a6068"/>
+      <rect class="hl" x="1028" y="414" width="30" height="46" rx="5"/>
     </g>
-    <!-- 기둥/암 -->
-    <path d="M1000 432 L1016 300 Q1022 230 990 180 L968 150 L948 162 L966 196 Q988 240 980 300 L968 432z" fill="url(#cream)" stroke="#8d8270" stroke-width="2.5"/>
-    <!-- 조동/미동 나사 -->
-    <g id="knobs">
-      <circle cx="1010" cy="342" r="24" fill="#3a3f46" stroke="#1e2226" stroke-width="2.5"/>
-      <g stroke="#5d646d" stroke-width="2"><path d="M1010 320V364 M988 342H1032 M995 327L1025 357 M1025 327L995 357"/></g>
-      <circle cx="1010" cy="342" r="12" fill="#5a616b" stroke="#1e2226" stroke-width="2"/>
-      <circle cx="1010" cy="342" r="4" fill="#9aa2ad"/>
-    </g>
+    <!-- 집광기 · 하부 편광판 -->
+    <rect x="906" y="378" width="28" height="18" rx="3" fill="#3a3f46"/>
+    <rect x="900" y="396" width="40" height="8" rx="3" fill="#6b7380"/>
+    <rect x="902" y="404" width="36" height="8" rx="2" fill="#2b2f35"/>
+    <rect x="938" y="392" width="56" height="10" fill="#9a9284"/>
     <!-- 재물대 받침 -->
-    <rect x="900" y="350" width="80" height="16" fill="#cfc6b3" stroke="#8d8270" stroke-width="2"/>
-    <!-- 집광기/편광기 -->
-    <rect x="904" y="376" width="32" height="26" rx="3" fill="#3a3f46"/>
-    <rect x="898" y="400" width="44" height="8" rx="3" fill="#6b7380"/>
-    <rect x="900" y="408" width="40" height="8" rx="2" fill="#2b2f35"/>
+    <rect x="950" y="352" width="44" height="22" fill="#cfc6b3" stroke="#8d8270" stroke-width="2"/>
+    <!-- 조동 · 미동 나사 (기둥 옆, 재물대보다 아래) -->
+    <circle cx="1012" cy="392" r="21" fill="#3a3f46" stroke="#1e2226" stroke-width="2"/>
+    <g stroke="#5d646d" stroke-width="2"><path d="M1012 373V411 M993 392H1031 M999 379L1025 405 M1025 379L999 405"/></g>
+    <circle cx="1012" cy="392" r="10" fill="#5a616b" stroke="#1e2226" stroke-width="2"/>
     <!-- 회전 재물대 -->
     <g id="stageHot" class="hot">
       <ellipse cx="920" cy="366" rx="86" ry="15" fill="#22262b"/>
@@ -238,10 +237,8 @@ export const LAB_SVG = `
       <ellipse cx="920" cy="360" rx="78" ry="12" fill="none" stroke="#9aa2ad" stroke-width="1.5" stroke-dasharray="2 5"/>
       <ellipse cx="920" cy="360" rx="14" ry="3.5" fill="#141619"/>
       <ellipse id="stageLight" cx="920" cy="360" rx="14" ry="3.5" fill="#fff6b0" opacity="0"/>
-      <!-- 클립 -->
       <path d="M860 356 l30 -3" stroke="#c6ccd3" stroke-width="3" stroke-linecap="round"/>
       <path d="M980 356 l-30 -3" stroke="#c6ccd3" stroke-width="3" stroke-linecap="round"/>
-      <!-- 올려진 박편 -->
       <g id="stageSlide" opacity="0">
         <path d="M872 362 L964 362 L972 352 L880 352z" fill="#dff1f5" fill-opacity=".9" stroke="#8fb5bf" stroke-width="1.5"/>
         <ellipse id="stageSlideRock" cx="922" cy="357" rx="14" ry="3" fill="#c9b9a5"/>
@@ -249,36 +246,32 @@ export const LAB_SVG = `
       <ellipse class="hl" cx="920" cy="360" rx="96" ry="24"/>
     </g>
     <!-- 대물렌즈 -->
-    <rect x="912" y="300" width="20" height="40" rx="3" fill="#d9dde2" stroke="#6b7380" stroke-width="1.5" transform="rotate(14 922 300)"/>
-    <rect x="913" y="324" width="18" height="5" fill="#d23c3c" transform="rotate(14 922 300)"/>
-    <rect x="888" y="296" width="18" height="34" rx="3" fill="#d9dde2" stroke="#6b7380" stroke-width="1.5" transform="rotate(-22 897 296)"/>
-    <rect x="889" y="318" width="16" height="5" fill="#e0b52a" transform="rotate(-22 897 296)"/>
-    <rect x="934" y="294" width="16" height="30" rx="3" fill="#d9dde2" stroke="#6b7380" stroke-width="1.5" transform="rotate(34 942 294)"/>
-    <rect x="935" y="312" width="14" height="5" fill="#2e6fd0" transform="rotate(34 942 294)"/>
-    <!-- 회전판 -->
-    <path d="M884 296 L960 296 L950 280 L894 280z" fill="#4a5059" stroke="#22262b" stroke-width="2"/>
-    <!-- 경통 -->
-    <rect x="898" y="190" width="50" height="92" fill="url(#cream)" stroke="#8d8270" stroke-width="2.5"/>
-    <path d="M948 196 L962 176 L974 190 L956 214z" fill="url(#cream)" stroke="#8d8270" stroke-width="2"/>
-    <!-- 분석기 슬라이더 -->
-    <g id="analyzer">
-      <rect x="878" y="236" width="24" height="16" rx="2" fill="#2b2f35"/>
-      <rect x="870" y="240" width="10" height="8" rx="2" fill="#6b7380"/>
-      <text x="866" y="232" style="font-size:10px;font-weight:700" fill="#3a3f46">A</text>
+    <rect x="912" y="296" width="20" height="40" rx="3" fill="#d9dde2" stroke="#6b7380" stroke-width="1.5"/>
+    <rect x="912" y="318" width="20" height="5" fill="#d23c3c"/>
+    <rect x="888" y="292" width="18" height="34" rx="3" fill="#d9dde2" stroke="#6b7380" stroke-width="1.5" transform="rotate(-24 897 292)"/>
+    <rect x="889" y="312" width="16" height="5" fill="#e0b52a" transform="rotate(-24 897 292)"/>
+    <rect x="936" y="290" width="16" height="30" rx="3" fill="#d9dde2" stroke="#6b7380" stroke-width="1.5" transform="rotate(30 944 290)"/>
+    <rect x="937" y="308" width="14" height="5" fill="#2e6fd0" transform="rotate(30 944 290)"/>
+    <!-- 회전판 (리볼버) -->
+    <path d="M886 298 L958 298 L950 282 L894 282z" fill="#4a5059" stroke="#22262b" stroke-width="2"/>
+    <!-- 중간 경통: 상부 편광판 · 검판 홈 -->
+    <rect x="900" y="222" width="44" height="62" fill="url(#cream)" stroke="#8d8270" stroke-width="2.5"/>
+    <rect x="884" y="238" width="18" height="12" rx="2" fill="#2b2f35"/>
+    <rect x="878" y="240" width="8" height="8" rx="2" fill="#6b7380"/>
+    <path d="M908 272 l22 -6" stroke="#2b2f35" stroke-width="4" stroke-linecap="round"/>
+    <!-- 팔 -->
+    <path d="M894 222 L894 196 Q894 186 904 186 L1032 186 L1032 222z" fill="url(#cream)" stroke="#8d8270" stroke-width="2.5"/>
+    <!-- 머리 · 접안렌즈 (기울어진 쌍안) -->
+    <path d="M900 186 L950 186 L944 164 L906 164z" fill="#e8e1d2" stroke="#8d8270" stroke-width="2.5"/>
+    <g transform="rotate(-32 914 166)">
+      <rect x="904" y="114" width="20" height="54" rx="3" fill="#3a3f46" stroke="#1e2226" stroke-width="2"/>
+      <rect x="900" y="106" width="28" height="13" rx="4" fill="#22262b"/>
     </g>
-    <!-- 검판 슬롯 -->
-    <rect x="944" y="256" width="14" height="10" rx="2" fill="#2b2f35"/>
-    <!-- 머리/접안렌즈 -->
-    <path d="M890 196 L950 196 L944 168 L898 168z" fill="#e8e1d2" stroke="#8d8270" stroke-width="2.5"/>
-    <g transform="rotate(-28 902 170)">
-      <rect x="884" y="112" width="22" height="60" rx="3" fill="#3a3f46" stroke="#1e2226" stroke-width="2"/>
-      <rect x="880" y="104" width="30" height="14" rx="4" fill="#22262b"/>
+    <g transform="rotate(-32 930 166)">
+      <rect x="922" y="116" width="20" height="52" rx="3" fill="#4a5059" stroke="#1e2226" stroke-width="2"/>
+      <rect x="918" y="108" width="28" height="13" rx="4" fill="#2b2f35"/>
     </g>
-    <g transform="rotate(-28 920 170)">
-      <rect x="904" y="114" width="22" height="58" rx="3" fill="#4a5059" stroke="#1e2226" stroke-width="2"/>
-      <rect x="900" y="106" width="30" height="14" rx="4" fill="#2b2f35"/>
-    </g>
-    <!-- 빛 기둥 -->
+    <!-- 빛 -->
     <path id="beam" pointer-events="none" d="M908 360 L932 360 L924 300 L916 300z" fill="#fff3a6" opacity="0"/>
     <circle id="lampHalo" pointer-events="none" cx="920" cy="431" r="60" fill="url(#lampGlow)" opacity="0"/>
   </g>
@@ -286,17 +279,17 @@ export const LAB_SVG = `
 
   <!-- 먼지 덮개 -->
   <g id="cover" class="hot fade">
-    <path d="M836 474 C830 420 852 330 870 250 C880 170 870 120 900 92 C930 72 968 98 986 140 C1010 190 1036 260 1040 330 C1046 400 1080 440 1080 474z"
+    <path d="M838 474 C836 420 846 330 858 250 C866 190 872 140 896 118 C924 96 980 100 1010 140 C1036 176 1040 260 1046 330 C1052 400 1092 430 1092 474z"
           fill="url(#coverGrad)" stroke="#8fb0c8" stroke-width="2.5"/>
     <g stroke="#a8c4d8" stroke-width="2" fill="none" opacity=".8">
-      <path d="M884 140 C900 220 880 320 868 460"/><path d="M960 120 C990 220 1000 330 1010 460"/>
-      <path d="M930 100 C936 220 930 360 940 466"/>
+      <path d="M884 140 C896 220 880 320 868 460"/><path d="M990 130 C1010 220 1016 330 1024 460"/>
+      <path d="M936 108 C940 220 934 360 944 466"/>
     </g>
-    <g transform="translate(902 300)">
+    <g transform="translate(910 300)">
       <rect width="96" height="34" rx="6" fill="#fff" fill-opacity=".9" stroke="#8fb0c8"/>
       <text x="48" y="22" text-anchor="middle" style="font-size:14px;font-weight:700" fill="#2c5878">먼지 덮개</text>
     </g>
-    <path class="hl" d="M826 480 C820 420 842 330 860 250 C870 160 860 110 896 82 C934 60 976 90 996 136 C1020 190 1046 260 1050 330 C1056 400 1090 440 1090 480z"/>
+    <path class="hl" d="M828 480 C826 420 836 330 848 250 C856 180 862 130 890 108 C924 84 986 90 1018 134 C1046 176 1050 260 1056 330 C1062 400 1102 430 1102 480z"/>
   </g>
 
   <!-- 벗겨 둔 먼지 덮개 -->
