@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가상 편광현미경 실험실</title>
+<meta name="description" content="고등학생을 위한 편광현미경 예행연습 시뮬레이션. 실험대 준비부터 개방니콜·직교니콜 관찰, 정리까지 연습해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <h1>가상 편광현미경 실험실</h1>
+    <div class="now"><span class="badge" id="phaseBadge">준비하기</span><span id="nowText">먼지 덮개 벗기기</span></div>
+    <nav class="tabs" aria-label="장면">
+      <button id="tabLab" class="tab on">실험대</button>
+      <button id="tabScope" class="tab">현미경</button>
+    </nav>
+    <div class="actions">
+      <button id="btnCleanup" class="primary" hidden>관찰 끝내고 정리하기</button>
+      <button id="btnHelp">도움말</button>
+      <button id="btnReview">돌아보기</button>
+      <button id="btnRestart">처음부터</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="scene" id="labScene" aria-label="실험대">
+      <div class="hud" id="hud">
+        <h2><span class="badge" id="hudBadge">준비하기</span><span id="hudTitle">실험대에서 할 일</span></h2>
+        <ol id="steps"></ol>
+        <div class="hudBtns"><button id="hudGo" class="primary" hidden>현미경 들여다보기 →</button></div>
+      </div>
+    </section>
+    <section class="scene" id="scopeScene" aria-label="현미경" hidden></section>
+    <div class="banner" id="banner" role="alert" hidden></div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+  </main>
+</div>
+
+<dialog id="grip" class="card">
+  <p class="q">박편의 어디를 잡을까요?</p>
+  <svg viewBox="0 0 300 92" aria-hidden="true">
+    <rect x="10" y="15" width="280" height="60" rx="4" fill="#e3f4f8" stroke="#7aa4b0" stroke-width="2"/>
+    <rect x="10" y="15" width="56" height="60" fill="#fbf3e3" stroke="#7aa4b0"/>
+    <text x="38" y="50" text-anchor="middle" style="font-size:11px" fill="#5f3c1e" id="gripLabel">라벨</text>
+    <ellipse cx="170" cy="45" rx="60" ry="22" fill="#c9b9a5" id="gripRock"/>
+    <rect x="110" y="34" width="120" height="22" rx="4" fill="#cfe5ec" opacity=".6"/>
+    <text x="170" y="89" text-anchor="middle" style="font-size:11px" fill="#5b6470">덮개 유리</text>
+  </svg>
+  <div class="btns">
+    <button id="gripEdge" class="primary">양쪽 가장자리를 잡는다</button>
+    <button id="gripCenter">가운데를 집는다</button>
+  </div>
+</dialog>
+
+<dialog id="review" class="card wide">
+  <h2>실험 과정 돌아보기</h2>
+  <p class="sub">조작 과정에서 어떤 일이 있었는지 확인해 보세요.</p>
+  <div class="reviewBox">
+    <p><span class="badge">편광현미경 리허설</span> <b id="reviewCount"></b></p>
+    <ul id="reviewList"></ul>
+  </div>
+  <div class="btns">
+    <button id="reviewRestart" class="primary">처음부터 다시 연습하기</button>
+    <button id="reviewClose">닫기</button>
+  </div>
+</dialog>
+
+<dialog id="help" class="card wide">
+  <h2>조작 방법</h2>
+  <ul class="helpList">
+    <li><b>실험대</b>: 덮개·보관함·스위치·다이얼은 누르고, 플러그는 콘센트까지 끌어다 놓아요. 박편을 든 채 재물대나 보관함을 누르면 내려놓아요.</li>
+    <li><b>대물렌즈</b>: 현미경 화면에서 렌즈를 누르면 그 렌즈로 바뀌어요. (키보드 1 · 2 · 3)</li>
+    <li><b>조동·미동나사</b>: ▲▼ 버튼을 누르거나 나사 위에서 마우스 휠을 돌려요. (↑ ↓, 미동은 Shift + ↑ ↓)</li>
+    <li><b>회전대</b>: ⟲ ⟳ 버튼, 또는 재물대를 좌우로 끌어요. (← →, 1°씩은 Shift)</li>
+    <li><b>분석기</b>: 경통 옆 A 슬라이더를 누르면 넣고 빼요. (A 키)</li>
+    <li><b>박편 옮기기</b>: 접안 시야를 끌어요.</li>
+    <li><b>옆에서 본 간격</b>: 대물렌즈와 박편 사이 거리예요. 빨간색이면 너무 가까워요.</li>
+  </ul>
+  <div class="btns"><button id="helpClose" class="primary">닫기</button></div>
+</dialog>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
