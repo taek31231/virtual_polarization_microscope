@@ -205,7 +205,7 @@ const VIEW_HTML = `
 export function initScope(root) {
   root.insertAdjacentHTML('afterbegin', SVG + VIEW_HTML);
   const svg = root.querySelector('#scopeSvg');
-  const $ = id => root.querySelector('#' + id);
+  const $ = id => root.querySelector('#' + id) || document.getElementById(id);   // 휴대폰에선 일부가 그림 아래(#dock)로 옮겨짐
   const eye = new Eyepiece($('viewCanvas'), 420);
   const sections = new Map();
   const section = i => { if (!sections.has(i)) sections.set(i, new ThinSection(ROCKS[i])); return sections.get(i); };

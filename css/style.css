@@ -166,3 +166,51 @@ dialog.card.xwide { width:min(940px,96vw); max-height:92vh; }
 .btnLink { display:inline-flex; align-items:center; border:1px solid #c3c9d1; background:#fff; color:var(--ink); border-radius:8px; padding:6px 12px; text-decoration:none; white-space:nowrap; }
 .btnLink:hover { background:#f1f3f6; }
 @media (max-width: 1400px) { .topbar h1 { display:none; } }
+
+/* ---------- 휴대폰 화면 (js/phone.js 가 <html class="phone"> 을 붙임) ---------- */
+html.phone body { height:auto; min-height:100%; }
+html.phone .app { height:auto; min-height:100%; }
+html.phone .topbar { height:auto; flex-wrap:wrap; gap:6px 8px; padding:6px 8px; }
+html.phone .topbar .now { order:5; flex-basis:100%; white-space:normal; font-size:14px; line-height:1.5; }
+html.phone .topbar .now #nowText { white-space:normal; }
+html.phone .tabs { margin-left:auto; }
+html.phone .actions { order:6; flex-basis:100%; overflow-x:auto; padding-bottom:2px; }
+html.phone .actions > * { flex:none; font-size:14px; }
+html.phone .actions #btnHelp { display:inline-flex; }
+html.phone .dock { display:flex; flex-direction:column; gap:10px; padding:10px; font-size:15px; }
+html.phone .dock > * { position:relative; inset:auto; transform:none; width:auto; max-width:none; max-height:none; font-size:15px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+html.phone .dock .hud ol { columns:1; }
+html.phone .dock .hudBtns button { font-size:16px; padding:10px 16px; }
+html.phone .dock .status { white-space:normal; flex-wrap:wrap; gap:6px 10px; background:#fff; }
+html.phone .dock .status .gauge { flex-basis:100%; }
+html.phone .dock .viewTools { flex-direction:row; gap:8px; box-shadow:none; }
+html.phone .dock .viewTools button { flex:1; font-size:14px; padding:.6em .3em; }
+html.phone .dock .viewTools button span { display:inline; font-size:1.2em; margin-right:.3em; }
+html.phone:has(#labScene[hidden]) .dock #hud,
+html.phone:has(#scopeScene[hidden]) .dock .viewTools,
+html.phone:has(#scopeScene[hidden]) .dock #status,
+html.phone:has(#scopeScene[hidden]) .dock #taskPanel { display:none; }
+html.phone .dock #taskPanel[hidden] { display:none; }
+html.phone .toasts { position:fixed; top:auto; bottom:12px; left:50%; transform:translateX(-50%); width:94%; z-index:20; flex-direction:column-reverse; }
+html.phone .toast { font-size:14px; }
+html.phone .nbCard { flex-direction:column; }
+html.phone .nbCard figure { width:auto; }
+html.phone .nbShots { max-height:none; }
+html.phone dialog.card { padding:14px; }
+@media (orientation: landscape) {
+  html.phone .toasts { width:min(94%, 480px); left:auto; right:10px; transform:none; }
+}
+html.phone .dock .viewTools br { display:none; }
+/* 휴대폰: 실험대 그림 아래쪽 빈 바닥(원래 할 일 패널 자리)을 잘라 그림을 크게 */
+html.phone:has(#scopeScene[hidden]) .stage { aspect-ratio:1280/560; }
+html.phone #labScene > svg { height:auto; bottom:auto; }
+@media (orientation: portrait) {
+  html.phone:has(#labScene[hidden]) .dock::before { content:'📱 휴대폰을 가로로 돌리면 현미경과 손잡이가 더 크게 보여요'; display:block; background:#fff6e0; color:#7a4b00; border-radius:10px; padding:.5em .8em; font-size:14px; font-weight:700; }
+}
+@media (orientation: landscape) {
+  html.phone .topbar { flex-wrap:nowrap; }
+  html.phone .topbar .now { order:0; flex:1 1 auto; flex-basis:auto; min-width:0; white-space:nowrap; }
+  html.phone .topbar .now #nowText { white-space:nowrap; }
+  html.phone .tabs { margin-left:0; flex:none; }
+  html.phone .actions { order:0; flex:0 1 34%; flex-basis:auto; min-width:0; }
+}

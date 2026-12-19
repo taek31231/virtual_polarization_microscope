@@ -2,6 +2,7 @@
 import { S, update, onUpdate, resetState } from './state.js';
 import { initLab } from './lab-scene.js';
 import { initScope } from './scope-scene.js';
+import { phoneDock } from './phone.js';
 import { PHASES, stepStates, nextStep } from './guide.js';
 import { say, once, okToast, banner, openReview, resetFeedback } from './feedback.js';
 import { initNotebook, openNotebook } from './notebook.js';
@@ -10,6 +11,8 @@ const $ = id => document.getElementById(id);
 
 const lab = initLab($('labScene'), { goScope: () => go('scope') });
 const scope = initScope($('scopeScene'));
+// 휴대폰: 할 일·상태·과제·사진 버튼을 그림 아래로 (장면에 따라 CSS 가 보이고 숨긴다)
+phoneDock(['#hud', '.viewTools', '#status', '#taskPanel']);
 
 function go(scene) {
   S.scene = scene;
