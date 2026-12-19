@@ -21,20 +21,57 @@ export function initLab(root, { goScope }) {
   }
 
   /* ---------- 박편 칸 ---------- */
+  // 상자 안: 세워 꽂힌 박편들 (어느 칸이 비었는지 보인다)
   const slotEls = ROCKS.map((r, i) => {
-    const x = 512 + i * 42;
+    const x = 507 + i * 14.7;
     const g = document.createElementNS(NS, 'g');
-    g.setAttribute('class', 'hot');
     g.innerHTML = `
-      <rect x="${x}" y="398" width="32" height="40" rx="2" fill="#e3f4f8" fill-opacity=".95" stroke="#7aa4b0" stroke-width="1.5"/>
-      <rect x="${x}" y="398" width="32" height="10" fill="#fbf3e3" stroke="#7aa4b0" stroke-width="1"/>
-      <ellipse cx="${x + 16}" cy="422" rx="9" ry="10" fill="${r.fill}"/>
-      <text x="${x + 16}" y="392" text-anchor="middle" style="font-size:11px;font-weight:700" fill="#fbe9d2">${r.name}</text>
-      <rect class="hl" x="${x - 3}" y="380" width="38" height="62" rx="3" style="stroke-width:3"/>`;
-    g.addEventListener('click', ev => { ev.stopPropagation(); pickSlide(i); });
+      <rect x="${x}" y="396" width="11" height="42" rx="1.5" fill="#e3f4f8" fill-opacity=".95" stroke="#7aa4b0" stroke-width="1"/>
+      <rect x="${x}" y="396" width="11" height="9" fill="#fbf3e3" stroke="#7aa4b0" stroke-width=".8"/>
+      <rect x="${x + 2.5}" y="412" width="6" height="18" rx="3" fill="${r.fill}"/>`;
     $('slots').appendChild(g);
     return g;
   });
+  $('boxCount').textContent = `박편 ${ROCKS.length}종`;
+
+  // 쟁반: 암석 종류별로 한 줄씩
+  const GROUPS = [...new Set(ROCKS.map(r => r.group))];
+  const TX = 360, TY = 92, TW = 500, TH = 64 + GROUPS.length * 84;
+  const tray = $('tray');
+  let trayOpen = false;
+  tray.innerHTML = `
+    <rect x="${TX - 6}" y="${TY - 6}" width="${TW + 12}" height="${TH + 12}" rx="16" fill="#000" opacity=".25"/>
+    <rect x="${TX}" y="${TY}" width="${TW}" height="${TH}" rx="12" fill="url(#wood)" stroke="#5f3c1e" stroke-width="3"/>
+    <rect x="${TX + 10}" y="${TY + 40}" width="${TW - 20}" height="${TH - 50}" rx="8" fill="#6e4424" opacity=".55"/>
+    <text x="${TX + 18}" y="${TY + 27}" style="font-size:16px;font-weight:700" fill="#fff6e6">박편 보관함 — 관찰할 박편을 고르세요</text>
+    <g id="trayClose" class="hot"><rect x="${TX + TW - 74}" y="${TY + 9}" width="62" height="26" rx="13" fill="#fff6e6" stroke="#5f3c1e"/>
+      <text x="${TX + TW - 43}" y="${TY + 27}" text-anchor="middle" style="font-size:13px;font-weight:700" fill="#5f3c1e">닫기 ✕</text></g>`;
+  const trayEls = [];
+  GROUPS.forEach((grp, gi) => {
+    const y = TY + 52 + gi * 84;
+    const lab = document.createElementNS(NS, 'g');
+    lab.innerHTML = `<rect x="${TX + 18}" y="${y + 14}" width="60" height="26" rx="13" fill="#fff6e6" opacity=".92"/>
+      <text x="${TX + 48}" y="${y + 32}" text-anchor="middle" style="font-size:13px;font-weight:700" fill="#5f3c1e">${grp}</text>`;
+    tray.appendChild(lab);
+    ROCKS.forEach((r, i) => {
+      if (r.group !== grp) return;
+      const k = ROCKS.slice(0, i).filter(o => o.group === grp).length;
+      const x = TX + 90 + k * 66;
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'hot');
+      g.innerHTML = `
+        <rect x="${x}" y="${y + 6}" width="58" height="26" rx="2" fill="#e3f4f8" fill-opacity=".95" stroke="#7aa4b0" stroke-width="1.5"/>
+        <rect x="${x}" y="${y + 6}" width="15" height="26" fill="#fbf3e3" stroke="#7aa4b0" stroke-width="1"/>
+        <ellipse cx="${x + 37}" cy="${y + 19}" rx="15" ry="9" fill="${r.fill}"/>
+        <text x="${x + 29}" y="${y + 52}" text-anchor="middle" style="font-size:13px;font-weight:700" fill="#fff6e6">${r.name}</text>
+        <rect class="hl" x="${x - 4}" y="${y}" width="66" height="60" rx="4" style="stroke-width:3"/>`;
+      g.addEventListener('click', ev => { ev.stopPropagation(); pickSlide(i); });
+      tray.appendChild(g);
+      trayEls[i] = g;
+    });
+  });
+  tray.addEventListener('click', e => e.stopPropagation());
+  $('trayClose').addEventListener('click', e => { e.stopPropagation(); trayOpen = false; update(); });
 
   /* ---------- 그리기 ---------- */
   function drawCord() {
@@ -70,6 +107,9 @@ export function initLab(root, { goScope }) {
     $('slots').style.pointerEvents = S.boxOpen ? '' : 'none';
     $('boxHl').style.display = S.boxOpen ? 'none' : '';
     slotEls.forEach((g, i) => { g.style.visibility = (S.held === i || S.onStage === i) ? 'hidden' : 'visible'; });
+    if (!S.boxOpen) trayOpen = false;
+    tray.style.display = trayOpen ? '' : 'none';
+    trayEls.forEach((g, i) => { g.style.opacity = (S.held === i || S.onStage === i) ? 0.25 : 1; });
     // 손에 든 박편
     $('held').setAttribute('opacity', S.held !== null ? 1 : 0);
     if (S.held !== null) $('heldRock').setAttribute('fill', ROCKS[S.held].fill);
@@ -127,7 +167,9 @@ export function initLab(root, { goScope }) {
   /* ---------- 보관함 / 박편 ---------- */
   $('slideBox').addEventListener('click', () => {
     if (S.held !== null) { returnSlide(); return; }
-    if (!S.boxOpen) { S.boxOpen = true; update(); }
+    if (!S.boxOpen) { S.boxOpen = true; trayOpen = true; }
+    else trayOpen = !trayOpen;
+    update();
   });
 
   let pending = null;
@@ -135,6 +177,7 @@ export function initLab(root, { goScope }) {
   function pickSlide(i) {
     if (S.held !== null) { returnSlide(); return; }
     if (S.onStage !== null) { say('stageBusy'); return; }
+    trayOpen = false;
     pending = i;
     document.getElementById('gripLabel').textContent = ROCKS[i].name;
     document.getElementById('gripRock').setAttribute('fill', ROCKS[i].fill);

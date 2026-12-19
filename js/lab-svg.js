@@ -176,7 +176,7 @@ export const LAB_SVG = `
       <rect x="496" y="414" width="228" height="20" rx="5" fill="#a5703f" stroke="#5f3c1e" stroke-width="2.5"/>
       <rect x="595" y="430" width="30" height="10" rx="2" fill="#c9a34a" stroke="#7a5a1a" stroke-width="1.5"/>
       <rect x="553" y="444" width="114" height="20" rx="3" fill="#fbf3e3" stroke="#8c6a43"/>
-      <text x="610" y="459" text-anchor="middle" style="font-size:12px;font-weight:700" fill="#5f3c1e">박편 5종</text>
+      <text id="boxCount" x="610" y="459" text-anchor="middle" style="font-size:12px;font-weight:700" fill="#5f3c1e">박편</text>
     </g>
     <rect id="boxHl" class="hl" x="490" y="404" width="240" height="78" rx="8"/>
   </g>
@@ -299,6 +299,9 @@ export const LAB_SVG = `
     <rect class="hl" x="1102" y="440" width="122" height="40" rx="8"/>
   </g>
   <g id="coverFoldedLabel" class="label" style="display:none" transform="translate(1116 477)"><rect width="92" height="26" rx="13"/><text x="46" y="18" text-anchor="middle">먼지 덮개</text></g>
+
+  <!-- 박편 보관함 쟁반 (열었을 때 위로 크게 보여준다) -->
+  <g id="tray" style="display:none"></g>
 
   <!-- 손에 든 박편 (커서 따라다님) -->
   <g id="held" opacity="0" pointer-events="none">

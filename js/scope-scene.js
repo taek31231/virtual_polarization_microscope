@@ -1,8 +1,9 @@
 // 현미경 근접 장면: 대물렌즈, 재물대 높이(조동·미동), 회전대, 분석기, 밝기, 접안 시야.
 import { S, update, OBJECTIVES, H_MIN, H_MAX, COARSE, FINE, LIGHT, lit, objective, focusError, inFocus, gapMM } from './state.js';
 import { ROCKS, ThinSection, WORLD } from './thin-sections.js';
+import { MINERALS } from './minerals.js';
 import { Eyepiece } from './eyepiece.js';
-import { say, once, okToast } from './feedback.js';
+import { say, once, okToast, toast } from './feedback.js';
 import { togglePower } from './lab-scene.js';
 
 const stageY = h => 560 - h * 1.6;
@@ -165,7 +166,7 @@ const SVG = `
     <text id="sc-rotText" x="122" y="23" text-anchor="middle" style="font-size:15px;font-weight:700" fill="#1f2933">회전대 0°</text>
     <g id="sc-rotR" class="hot btn" transform="translate(200 0)"><rect width="44" height="34" rx="7"/><text x="22" y="24" text-anchor="middle">⟳</text></g>
   </g>
-  <text x="300" y="686" class="sc-small" style="fill:#c9d1db">재물대를 좌우로 끌어도 돌아가요</text>
+  <text x="300" y="686" class="sc-small" style="fill:#c9d1db">재물대를 좌우로 끌어도 돌아가요 · 시야를 끌면 박편이 움직이고, 살짝 누르면 십자선 가운데 광물을 알려줘요</text>
 </svg>`;
 
 const VIEW_HTML = `
@@ -230,22 +231,29 @@ export function initScope(root) {
   }
 
   let lastKey = '';
-  let frame = 0;
+  let frame = 0, fullTimer = 0;
   function renderView() {
     const light = lit() ? LIGHT[S.dim] : 0;
     const key = [light, S.onStage, S.obj, S.rot.toFixed(2), S.analyzer, S.pan.x.toFixed(4), S.pan.y.toFixed(4), S.smudge, S.broken].join('|');
     const canvas = $('viewCanvas');
     const err = focusError();
-    const blur = S.onStage === null ? 0 : Math.min(10, Math.max(0, err - 0.3) * 2.2);
+    // 초점이 맞아도 렌즈 해상도 때문에 아주 살짝 부드럽다 (0.45 화소)
+    const blur = S.onStage === null ? 0 : 0.45 + Math.min(10, Math.max(0, err - 0.3) * 2.2);
     canvas.style.filter = blur > 0.05 ? `blur(${(blur * canvas.clientWidth / 420).toFixed(2)}px)` : 'none';
     if (key === lastKey) return;
     lastKey = key;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => eye.render({
+    const st = {
       section: S.onStage !== null ? section(S.onStage) : null,
       obj: objective().mag, rotDeg: S.rot, analyzer: S.analyzer, light,
-      pan: S.pan, smudge: S.smudge, broken: S.broken,
-    }));
+      pan: { ...S.pan }, smudge: S.smudge, broken: S.broken,
+    };
+    // 돌리거나 움직이는 동안은 거칠게 빨리, 멈추면 선명하게 다시 그린다
+    cancelAnimationFrame(frame);
+    clearTimeout(fullTimer);
+    frame = requestAnimationFrame(() => {
+      eye.render(st, 2);
+      fullTimer = setTimeout(() => eye.render(st, 1), 140);
+    });
   }
 
   function quality() {
@@ -397,7 +405,12 @@ export function initScope(root) {
   // 접안 시야를 끌어 박편 옮기기
   const view = $('view');
   let panDrag = null;
-  view.addEventListener('pointerdown', e => { if (S.onStage === null) return; panDrag = { x: e.clientX, y: e.clientY }; view.setPointerCapture(e.pointerId); view.classList.add('dragging'); });
+  let press = null;
+  view.addEventListener('pointerdown', e => {
+    if (S.onStage === null) return;
+    panDrag = { x: e.clientX, y: e.clientY }; press = { x: e.clientX, y: e.clientY, t: performance.now() };
+    view.setPointerCapture(e.pointerId); view.classList.add('dragging');
+  });
   view.addEventListener('pointermove', e => {
     if (!panDrag) return;
     const mmPerPx = (18 / objective().mag) / view.clientWidth;
@@ -410,8 +423,24 @@ export function initScope(root) {
     update();
   });
   const endPan = () => { panDrag = null; view.classList.remove('dragging'); };
-  view.addEventListener('pointerup', endPan);
+  // 끌지 않고 누르기만 하면 십자선 가운데 광물을 알려준다
+  view.addEventListener('pointerup', e => {
+    const p = press; press = null;
+    endPan();
+    if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 5 && performance.now() - p.t < 500) identify();
+  });
   view.addEventListener('pointercancel', endPan);
+
+  function identify() {
+    if (!lit() || S.onStage === null) return;
+    if (!inFocus()) { toast('tip', '초점을 먼저 맞춰야 광물을 알아볼 수 있어요.'); return; }
+    const key = eye.probe({ section: section(S.onStage), obj: objective().mag, pan: S.pan });
+    if (!key) return;
+    const m = MINERALS[key];
+    const outside = S.pan.x < 0 || S.pan.y < 0 || S.pan.x > WORLD || S.pan.y > WORLD;
+    if (outside) { toast('tip', '십자선 가운데에 암석이 없어요. 시야를 끌어 박편 안쪽을 보세요.'); return; }
+    toast('tip', `십자선 가운데: ${m.name} — ${m.info}`);
+  }
 
   // 키보드
   document.addEventListener('keydown', e => {
