@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>편광현미경 관찰 기록지</title>
+<meta name="description" content="실제 편광현미경 수업용 관찰 기록지. 디벗으로 찍은 접안렌즈 사진을 붙이고 관찰 내용을 적어 PDF로 제출해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/real.css">
+</head>
+<body>
+<header class="bar noprint">
+  <a class="back" href="index.html">← 가상 실험실</a>
+  <b>실제 현미경 관찰 기록지</b>
+  <span id="saved" class="saved"></span>
+  <span class="grow"></span>
+  <button id="clearAll" class="btn">새로 쓰기</button>
+  <button id="print" class="btn primary">🖨 인쇄 / PDF 저장</button>
+</header>
+<div id="notice" class="notice noprint" role="status" hidden></div>
+
+<main class="sheet">
+  <div class="titleRow">
+    <h1 id="title"></h1><span id="subtitle" class="subtitle"></span>
+  </div>
+  <div class="head grid" id="head"></div>
+
+  <section class="card">
+    <h2 id="checkTitle"></h2>
+    <p class="note" id="checkNote"></p>
+    <ol class="checks" id="checks"></ol>
+  </section>
+
+  <details class="card tipsCard noprint" open>
+    <summary>📱 디벗으로 접안렌즈 사진 찍는 요령</summary>
+    <ol id="tips"></ol>
+    <p class="note">사진과 글은 이 디벗의 브라우저에만 저장돼요. 다 쓰면 「인쇄 / PDF 저장」에서 <b>PDF로 저장</b>을 골라 제출하세요.
+      (아이패드: 인쇄 → 미리보기를 두 손가락으로 벌리기 → 공유 → 파일에 저장)</p>
+  </details>
+
+  <h2 class="secTitle" id="sampleTitle"></h2>
+  <div id="samples"></div>
+  <button id="addSample" class="btn add noprint"></button>
+
+  <section class="card">
+    <h2 id="finalTitle"></h2>
+    <div class="grid" id="final"></div>
+  </section>
+  <p class="foot printonly">가상 편광현미경 실험실 · 실제 현미경 관찰 기록지</p>
+</main>
+<script type="module" src="js/real.js"></script>
+</body>
+</html>
