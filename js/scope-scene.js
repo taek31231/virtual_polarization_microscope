@@ -6,6 +6,7 @@ import { Eyepiece } from './eyepiece.js';
 import { say, once, okToast, toast } from './feedback.js';
 import { addShot, shotCount, openNotebook, MAX_SHOTS } from './notebook.js';
 import { togglePower } from './lab-scene.js';
+import { tasksFor, check } from './tasks.js';
 
 const stageY = h => 560 - h * 1.6;
 const TUBE_X = 280;
@@ -178,7 +179,13 @@ const VIEW_HTML = `
 </div>
 <div class="viewTools">
   <button id="snapBtn" title="지금 시야를 찍어 관찰 기록지에 붙여요 (C 키)"><span>📷</span>사진<br>찍기</button>
+  <button id="taskBtn" title="이 박편의 관찰 과제 보기 (T 키)"><span>🎯</span>과제<i class="cnt ok" id="taskCount" hidden></i></button>
   <button id="bookBtn" title="관찰 기록지 열기"><span>📒</span>기록지<i class="cnt" id="bookCount" hidden></i></button>
+</div>
+<div class="taskPanel" id="taskPanel" hidden>
+  <div class="tpHead"><b>🎯 관찰 과제</b> <span id="tpRock"></span><button id="tpClose" aria-label="과제 창 닫기">✕</button></div>
+  <p class="tpHow">조건에 맞게 <b>십자선 가운데</b>에 대상을 놓고 초점을 맞춘 뒤 <b>📷 사진 찍기</b>를 누르면 자동으로 확인해요.</p>
+  <ol id="tpList"></ol>
 </div>
 <div class="status" id="status">
   <div><span class="k">총배율</span> <b id="stMag">10 × 4 = 40배</b></div>
@@ -282,6 +289,7 @@ export function initScope(root) {
   function render() {
     const n = shotCount();
     $('bookCount').hidden = n === 0; $('bookCount').textContent = n;
+    renderTasks();
     const lvl = lit() ? LIGHT[S.dim] : 0;
     $('sc-lamp').setAttribute('opacity', lvl);
     $('sc-halo').setAttribute('opacity', lvl * 0.9);
@@ -471,7 +479,9 @@ export function initScope(root) {
     ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(N * 0.16, N * 0.12, 44, 22);
     ctx.fillStyle = '#fff'; ctx.fillText(S.analyzer ? 'XPL' : 'PPL', N * 0.16 + 9, N * 0.12 + 16);
     const focus = inFocus();
+    const solved = judgeTasks(focus);
     const ok = addShot({
+      tasks: solved.map(t => t.text),
       img: c.toDataURL('image/jpeg', 0.88), rock: ROCKS[S.onStage].name, mag: mag * 10,
       nicol: S.analyzer ? '직교니콜' : '개방니콜', rot: Math.round(((S.rot % 360) + 360) % 360), focus, time: Date.now(),
     });
@@ -481,17 +491,79 @@ export function initScope(root) {
     const v = $('view'); v.classList.remove('flash'); void v.offsetWidth; v.classList.add('flash');
     okToast(`📷 기록지에 ${shotCount()}번 사진을 붙였어요. 「기록지」를 눌러 본 것을 적어 보세요.`);
     if (!focus) toast('tip', '초점이 맞지 않은 사진이에요. 초점을 맞추고 다시 찍으면 더 좋아요.');
+    const rock = ROCKS[S.onStage], list = tasksFor(rock.id);
+    for (const t of solved) {
+      const fresh = !S.tasksDone[`${rock.id}:${t.id}`];
+      S.tasksDone[`${rock.id}:${t.id}`] = true;
+      if (fresh) okToast(`🎯 과제 해결! ${t.text}`);
+    }
+    if (!solved.length && focus && list.length) {
+      const left = list.filter(t => !S.tasksDone[`${rock.id}:${t.id}`]);
+      if (left.length) toast('tip', `이 사진으로 해결한 과제는 없어요. 십자선 가운데가 과제의 대상인지, 니콜·배율·회전 상태가 맞는지 확인해 보세요. (🎯 과제에서 도움말 보기)`);
+    }
+    if (list.length && list.every(t => S.tasksDone[`${rock.id}:${t.id}`]) && solved.length) {
+      okToast(`🏅 ${rock.name}의 관찰 과제를 모두 해결했어요!`);
+    }
     update();
   }
   $('snapBtn').addEventListener('click', snapshot);
   $('bookBtn').addEventListener('click', openNotebook);
 
+  // 사진을 찍는 순간 십자선 가운데가 과제 조건을 만족하는지
+  function judgeTasks(focus) {
+    const rock = ROCKS[S.onStage];
+    const px = eye.probe({ section: section(S.onStage), obj: objective().mag, pan: S.pan });
+    if (!px || S.broken) return [];
+    const ctx = {
+      key: px.key, kind: px.kind, big: px.big, s: px.s, phi: px.phi, fol: px.fol || 0, inside: px.inside,
+      rot: S.rot * Math.PI / 180, xpl: S.analyzer, mag: objective().mag, focus,
+    };
+    return tasksFor(rock.id).filter(t => check(t, ctx));
+  }
+
+  const NEED_TXT = {
+    nicol: v => v === 'XPL' ? '직교니콜' : '개방니콜',
+    minMag: v => `대물 ${v}× 이상`,
+    state: v => ({ ext: '소광 위치', bright: '가장 밝은 위치', pleoDark: '가장 진한 색' }[v]),
+  };
+  let taskRock = null, hintOpen = {};
+  const seenRocks = new Set();
+  function renderTasks() {
+    const rock = S.onStage !== null ? ROCKS[S.onStage] : null;
+    const list = rock ? tasksFor(rock.id) : [];
+    const done = list.filter(t => S.tasksDone[`${rock.id}:${t.id}`]).length;
+    $('taskCount').hidden = !list.length; $('taskCount').textContent = `${done}/${list.length}`;
+    $('taskBtn').disabled = !list.length;
+    if (!list.length) { $('taskPanel').hidden = true; return; }
+    // 박편을 처음 올려 시야에 들어왔을 때 한 번 펼쳐 준다
+    if (S.scene === 'scope' && lit() && !seenRocks.has(rock.id)) { seenRocks.add(rock.id); $('taskPanel').hidden = false; }
+    const key = rock.id + '|' + done + '|' + JSON.stringify(hintOpen);
+    if (key === taskRock) return;
+    taskRock = key;
+    $('tpRock').textContent = `${rock.name} · ${done}/${list.length}`;
+    $('tpList').innerHTML = list.map(t => {
+      const ok = S.tasksDone[`${rock.id}:${t.id}`];
+      const chips = Object.entries(t.need).filter(([k]) => NEED_TXT[k]).map(([k, v]) => `<i>${NEED_TXT[k](v)}</i>`).join('');
+      return `<li class="${ok ? 'done' : ''}"><span class="box">${ok ? '✅' : '⬜'}</span><div>${t.text}<div class="chips">${chips}</div>
+        ${ok ? '' : `<button class="tpHint" data-id="${rock.id + t.id}">${hintOpen[rock.id + t.id] ? '도움말 닫기' : '💡 도움말'}</button>${hintOpen[rock.id + t.id] ? `<p class="hint">${t.hint}</p>` : ''}`}</div></li>`;
+    }).join('');
+  }
+  $('tpList').addEventListener('click', e => {
+    const b = e.target.closest('.tpHint'); if (!b) return;
+    hintOpen[b.dataset.id] = !hintOpen[b.dataset.id]; renderTasks();
+  });
+  const toggleTasks = () => { if (!$('taskBtn').disabled) $('taskPanel').hidden = !$('taskPanel').hidden; };
+  $('taskBtn').addEventListener('click', toggleTasks);
+  $('tpClose').addEventListener('click', () => { $('taskPanel').hidden = true; });
+  // 현미경 부품을 만지면 접어 둔다 (과제 창이 부품을 가리지 않게)
+  $('scopeSvg').addEventListener('pointerdown', () => { $('taskPanel').hidden = true; });
+
   function identify() {
     if (!lit() || S.onStage === null) return;
     if (!inFocus()) { toast('tip', '초점을 먼저 맞춰야 광물을 알아볼 수 있어요.'); return; }
-    const key = eye.probe({ section: section(S.onStage), obj: objective().mag, pan: S.pan });
-    if (!key) return;
-    const m = MINERALS[key];
+    const px = eye.probe({ section: section(S.onStage), obj: objective().mag, pan: S.pan });
+    if (!px) return;
+    const m = MINERALS[px.key];
     const outside = S.pan.x < 0 || S.pan.y < 0 || S.pan.x > WORLD || S.pan.y > WORLD;
     if (outside) { toast('tip', '십자선 가운데에 암석이 없어요. 시야를 끌어 박편 안쪽을 보세요.'); return; }
     toast('tip', `십자선 가운데: ${m.name} — ${m.info}`);
@@ -507,6 +579,7 @@ export function initScope(root) {
     else if (k === 'ArrowDown') moveStage(e.shiftKey ? -FINE : -COARSE, !e.shiftKey);
     else if (k === 'a' || k === 'A') toggleAnalyzer();
     else if (k === 'c' || k === 'C') snapshot();
+    else if (k === 't' || k === 'T') toggleTasks();
     else if (k === '1' || k === '2' || k === '3') setObjective(+k - 1);
     else return;
     e.preventDefault();

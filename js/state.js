@@ -22,6 +22,7 @@ export function freshState() {
     did: {},                 // 관찰 과제 달성 기록
     rotPPL: 0, rotXPL: 0,    // 개방/직교니콜에서 돌린 누적 각도
     snaps: 0,                // 이번 실습에서 찍은 사진 수
+    tasksDone: {},           // 해결한 관찰 과제 { '암석id:과제id': true }
   };
 }
 

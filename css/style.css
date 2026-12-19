@@ -107,7 +107,7 @@ dialog .sub { margin:0 0 12px; color:#4b5563; }
 .name { pointer-events:none; }
 
 /* 사진 찍기 · 기록지 버튼 (접안 시야 오른쪽) */
-.viewTools { position:absolute; left:94.7%; top:46%; width:4.7%; display:flex; flex-direction:column; gap:8px; }
+.viewTools { position:absolute; left:94.7%; top:38%; width:4.7%; display:flex; flex-direction:column; gap:8px; }
 .viewTools button { font:inherit; font-size:clamp(9px,.85vw,12px); font-weight:700; line-height:1.2; padding:.55em .15em; border-radius:10px; border:1px solid #c9ced6; background:#fff; color:#1f2933; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.12); position:relative; }
 .viewTools button span { display:block; font-size:1.7em; line-height:1.15; }
 .viewTools button:hover { background:#f3f6fb; }
@@ -139,3 +139,24 @@ dialog.card.xwide { width:min(940px,96vw); max-height:92vh; }
 .nbDel { font:inherit; font-size:13px; border:1px solid #e3b4b4; background:#fff; color:#a12d2d; border-radius:6px; padding:3px 10px; cursor:pointer; }
 .nbSum { display:block; margin-top:12px; font-size:14px; font-weight:700; color:#1f2933; }
 .nbSum textarea { margin-top:6px; font-weight:400; }
+
+/* 관찰 과제 */
+.viewTools .cnt.ok { background:#1d6b3a; min-width:26px; right:-10px; padding:0 3px; }
+.viewTools button:disabled { opacity:.45; cursor:default; }
+.taskPanel { position:absolute; left:1.2%; top:2.5%; width:20.3%; box-sizing:border-box; max-height:78%; overflow:auto; z-index:4; background:rgba(255,255,255,.97); border:1px solid #c9ced6; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.18); padding:.6em .7em; font-size:clamp(10px,.95vw,13px); line-height:1.45; }
+.taskPanel[hidden] { display:none; }
+.tpHead { display:flex; align-items:center; gap:8px; }
+.tpHead b { font-size:1.15em; }
+.tpHead span { color:#5b6470; flex:1; }
+.tpHead button { border:0; background:#eef1f5; border-radius:8px; width:28px; height:28px; cursor:pointer; font:inherit; }
+.tpHow { margin:.4em 0 .5em; color:#4b5563; font-size:.92em; }
+.taskPanel ol { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.taskPanel li { display:flex; gap:8px; padding:.45em .5em; border-radius:8px; background:#f5f7fa; }
+.taskPanel li.done { background:#e8f5ec; color:#1d6b3a; }
+.taskPanel li .box { flex:none; }
+.taskPanel .chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:3px; }
+.taskPanel .chips i { font-style:normal; font-size:.82em; background:#e2e8f0; color:#334155; border-radius:999px; padding:0 7px; }
+.taskPanel li.done .chips i { background:#cfe9d8; color:#1d6b3a; }
+.tpHint { margin-top:4px; font:inherit; font-size:.85em; border:1px solid #c9ced6; background:#fff; border-radius:6px; padding:1px 8px; cursor:pointer; }
+.taskPanel .hint { margin:4px 0 0; color:#7a4b00; background:#fff6e0; border-radius:6px; padding:.35em .5em; font-size:.9em; }
+.nbTask { display:inline-block; margin-left:4px; background:#e8f5ec; color:#1d6b3a; border-radius:6px; padding:0 6px; font-size:.9em; font-weight:700; }

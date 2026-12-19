@@ -53,12 +53,13 @@ export class Eyepiece {
 
   fovMM(obj) { return FIELD_NUMBER / obj; }
 
-  // 십자선 가운데의 광물 (이름 알려주기용)
+  // 십자선 가운데 화소의 정보 (광물 이름 알려주기·관찰 과제 판정용)
   probe(st) {
     if (!st.section) return null;
     const px = {};
     st.section.sample(st.pan.x, st.pan.y, px, this.fovMM(st.obj) / this.N);
-    return MINERAL_KEYS[px.m];
+    px.key = MINERAL_KEYS[px.m];
+    return px;
   }
 
   // st: { section, obj, rotDeg, analyzer, light(0~1, 0=꺼짐), pan:{x,y}, smudge, broken }

@@ -22,7 +22,7 @@ export const PHASES = {
       { k: 'xpl', label: '분석기 넣기 (직교니콜)', done: () => S.analyzer },
       { k: 'ext', label: '직교니콜에서 돌려 소광 찾기', done: () => S.rotXPL >= 90 },
       { k: 'high', label: '40×에서 미동나사로 초점 맞추기', done: () => objective().mag === 40 && inFocus() && !S.broken },
-      { k: 'snap', label: '시야를 사진 찍어 기록지에 붙이기', done: () => S.snaps > 0 },
+      { k: 'snap', label: '관찰 과제를 하나 이상 해결하기 (🎯 과제)', done: () => Object.keys(S.tasksDone).length > 0 },
     ],
   },
   cleanup: {

@@ -330,6 +330,7 @@ export class ThinSection {
 
   sample(x, y, px, mmpp) {
     px.lineP = 1; px.lineX = 1; px.darkP = 1; px.turbid = false; px.tone = 1; px.edge = 1; px.wedge = false;
+    px.kind = ''; px.big = false; px.inside = x > 0.05 && y > 0.05 && x < WORLD - 0.05 && y < WORLD - 0.05;
     const th = this.thick(x, y);
     // 1) 큰 결정
     const bi = Math.min(BN - 1, Math.max(0, Math.floor(x / BIGCELL))), bj = Math.min(BN - 1, Math.max(0, Math.floor(y / BIGCELL)));
@@ -391,6 +392,7 @@ export class ThinSection {
     const u = dx * gr.ca + dy * gr.sa, v = -dx * gr.sa + dy * gr.ca;
     px.edge = edge;
     px.tone = gr.tone;
+    px.kind = gr.key; px.big = !!gr.big; // 관찰 과제 판정용
 
     // 여러 알갱이로 된 암편 (규암·처트·화강암 조각)
     if (gr.sub) {
@@ -548,6 +550,7 @@ export class ThinSection {
     const fr = this.folFrame(x, y);
     const fa = fr.a, uf = fr.u, vf = fr.v;
     px.edge = edge;
+    px.kind = 'matrix'; px.fol = fa;
     switch (mx.type) {
       case 'glass': {
         // 미정(아주 작은 결정 막대)
@@ -605,7 +608,7 @@ export class ThinSection {
           if (wall < ww) {
             px.m = MI.glassPale; px.s = 0; px.phi = 0;
             px.edge = Math.min(edge, (ww - wall) * 0.5, shR - sh.f1);
-            px.tone = 0.99;
+            px.tone = 0.99; px.kind = 'shard';
             return;
           }
         }
@@ -703,7 +706,7 @@ export class ThinSection {
           // 사장석 미정은 칼스바드 쌍정으로 두 쪽의 소광이 다르다
           px.phi = a + (v > 0 ? f[o + 7] : -f[o + 7]);
           px.edge = ed;
-          px.tone = 1;
+          px.tone = 1; px.kind = 'micro';
         }
       }
     }

@@ -37,6 +37,7 @@ export function addShot(shot) {
   return true;
 }
 
+const taskTags = s => (s.tasks || []).map(t => ` <span class="nbTask">🎯 ${esc(t)}</span>`).join('');
 const caption = s => `${s.rock} · ${s.mag}배 · ${s.nicol} · 회전대 ${s.rot}°`;
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -56,7 +57,7 @@ function renderBook() {
     card.className = 'nbCard';
     card.innerHTML = `
       <figure><img src="${s.img}" alt="${esc(caption(s))}">
-        <figcaption><b>${i + 1}.</b> ${esc(caption(s))}${s.focus ? '' : ' <span class="nbWarn">초점 흐림</span>'}</figcaption></figure>
+        <figcaption><b>${i + 1}.</b> ${esc(caption(s))}${s.focus ? '' : ' <span class="nbWarn">초점 흐림</span>'}${taskTags(s)}</figcaption></figure>
       <div class="nbText">
         <textarea rows="5" placeholder="무엇이 보이나요? 광물 이름, 색, 모양, 벽개·쌍정, 회전대를 돌릴 때의 변화(다색성·소광)를 적어 보세요."></textarea>
         <div class="nbRow">
@@ -88,7 +89,7 @@ function printBook() {
   const shots = book.shots.map((s, i) => `
     <section class="shot">
       <img src="${s.img}">
-      <div><h3>${i + 1}. ${esc(caption(s))}</h3><p>${esc(s.note || '(내용 없음)').replace(/\n/g, '<br>')}</p></div>
+      <div><h3>${i + 1}. ${esc(caption(s))}</h3>${(s.tasks || []).map(t => `<div class="task">🎯 과제 해결: ${esc(t)}</div>`).join('')}<p>${esc(s.note || '(내용 없음)').replace(/\n/g, '<br>')}</p></div>
     </section>`).join('');
   w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>편광현미경 관찰 기록지</title>
 <style>
@@ -96,7 +97,7 @@ function printBook() {
   h1 { font-size:22px; margin:0 0 6px; } .meta { color:#4b5563; margin-bottom:16px; }
   .shot { display:flex; gap:16px; align-items:flex-start; border-top:1px solid #d5d9df; padding:12px 0; break-inside:avoid; }
   .shot img { width:220px; height:220px; border-radius:50%; flex:none; }
-  h3 { font-size:15px; margin:4px 0 8px; } p { margin:0; line-height:1.6; }
+  h3 { font-size:15px; margin:4px 0 8px; } .task { color:#1d6b3a; font-weight:700; font-size:13px; margin:0 0 6px; } p { margin:0; line-height:1.6; }
   .sum { border-top:2px solid #1f2933; padding-top:12px; margin-top:8px; break-inside:avoid; }
   @media print { body { margin:10mm; } }
 </style></head><body>
