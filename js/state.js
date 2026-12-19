@@ -21,6 +21,7 @@ export function freshState() {
     obj: 0, h: H_START, rot: 0, analyzer: false, pan: { x: WORLD / 2, y: WORLD / 2 },
     did: {},                 // 관찰 과제 달성 기록
     rotPPL: 0, rotXPL: 0,    // 개방/직교니콜에서 돌린 누적 각도
+    snaps: 0,                // 이번 실습에서 찍은 사진 수
   };
 }
 

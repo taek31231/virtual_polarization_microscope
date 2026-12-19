@@ -105,3 +105,37 @@ dialog .sub { margin:0 0 12px; color:#4b5563; }
 .name text { font-size:13px; font-weight:700; fill:#5a4500; text-anchor:middle; }
 .name line { stroke:#c9a227; stroke-width:1.5; }
 .name { pointer-events:none; }
+
+/* 사진 찍기 · 기록지 버튼 (접안 시야 오른쪽) */
+.viewTools { position:absolute; left:94.7%; top:46%; width:4.7%; display:flex; flex-direction:column; gap:8px; }
+.viewTools button { font:inherit; font-size:clamp(9px,.85vw,12px); font-weight:700; line-height:1.2; padding:.55em .15em; border-radius:10px; border:1px solid #c9ced6; background:#fff; color:#1f2933; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.12); position:relative; }
+.viewTools button span { display:block; font-size:1.7em; line-height:1.15; }
+.viewTools button:hover { background:#f3f6fb; }
+.viewTools #snapBtn { background:#283b8f; color:#fff; border-color:#283b8f; }
+.viewTools #snapBtn:hover { background:#34499f; }
+.viewTools .cnt { position:absolute; top:-7px; right:-7px; min-width:18px; height:18px; border-radius:9px; background:#c53b3b; color:#fff; font-size:11px; line-height:18px; }
+.view.flash::after { content:''; position:absolute; inset:0; background:#fff; opacity:0; animation:flash .35s ease-out; pointer-events:none; }
+@keyframes flash { from { opacity:.75; } to { opacity:0; } }
+
+/* 관찰 기록지 */
+dialog.card.xwide { width:min(940px,96vw); max-height:92vh; }
+.nbHead { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.nbHead h2 { margin:0 8px 0 0; }
+.nbHead label { font-size:14px; color:#4b5563; display:flex; align-items:center; gap:6px; }
+.nbHead input { font:inherit; font-size:14px; padding:4px 8px; border:1px solid #c9ced6; border-radius:6px; width:120px; }
+.nbCount { margin-left:auto; font-size:13px; color:#4b5563; }
+.nbShots { display:flex; flex-direction:column; gap:12px; max-height:52vh; overflow:auto; padding-right:4px; }
+.nbEmpty { margin:10px 0; padding:18px; background:#f3f5f8; border-radius:10px; color:#4b5563; text-align:center; line-height:1.7; }
+.nbCard { display:flex; gap:14px; background:#f7f8fa; border:1px solid #e1e4e9; border-radius:12px; padding:10px; }
+.nbCard figure { margin:0; width:190px; flex:none; text-align:center; }
+.nbCard img { width:180px; height:180px; border-radius:50%; display:block; margin:0 auto 6px; background:#000; }
+.nbCard figcaption { font-size:12px; color:#374151; line-height:1.4; }
+.nbWarn { color:#b45309; font-weight:700; }
+.nbText { flex:1; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.nbText textarea, .nbSum textarea { font:inherit; font-size:14px; line-height:1.6; padding:8px 10px; border:1px solid #c9ced6; border-radius:8px; resize:vertical; width:100%; box-sizing:border-box; }
+.nbText textarea { flex:1; min-height:120px; }
+.nbRow { display:flex; gap:10px; justify-content:flex-end; align-items:center; }
+.nbLink { font-size:13px; color:#283b8f; }
+.nbDel { font:inherit; font-size:13px; border:1px solid #e3b4b4; background:#fff; color:#a12d2d; border-radius:6px; padding:3px 10px; cursor:pointer; }
+.nbSum { display:block; margin-top:12px; font-size:14px; font-weight:700; color:#1f2933; }
+.nbSum textarea { margin-top:6px; font-weight:400; }

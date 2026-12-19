@@ -4,6 +4,7 @@ import { ROCKS, ThinSection, WORLD } from './thin-sections.js';
 import { MINERALS } from './minerals.js';
 import { Eyepiece } from './eyepiece.js';
 import { say, once, okToast, toast } from './feedback.js';
+import { addShot, shotCount, openNotebook, MAX_SHOTS } from './notebook.js';
 import { togglePower } from './lab-scene.js';
 
 const stageY = h => 560 - h * 1.6;
@@ -175,6 +176,10 @@ const VIEW_HTML = `
   <div class="cross"></div>
   <div class="viewTag" id="viewTag">개방니콜</div>
 </div>
+<div class="viewTools">
+  <button id="snapBtn" title="지금 시야를 찍어 관찰 기록지에 붙여요 (C 키)"><span>📷</span>사진<br>찍기</button>
+  <button id="bookBtn" title="관찰 기록지 열기"><span>📒</span>기록지<i class="cnt" id="bookCount" hidden></i></button>
+</div>
 <div class="status" id="status">
   <div><span class="k">총배율</span> <b id="stMag">10 × 4 = 40배</b></div>
   <div><span class="k">니콜</span> <b id="stNicol">개방니콜 (PPL)</b></div>
@@ -230,6 +235,14 @@ export function initScope(root) {
     void sy;
   }
 
+  // 초점이 맞아도 렌즈 해상도 때문에 아주 살짝 부드럽다 (0.45 화소). 캔버스 화소 단위.
+  const blurPx = (err = focusError()) => S.onStage === null ? 0 : 0.45 + Math.min(10, Math.max(0, err - 0.3) * 2.2);
+  const viewState = light => ({
+    section: S.onStage !== null ? section(S.onStage) : null,
+    obj: objective().mag, rotDeg: S.rot, analyzer: S.analyzer, light,
+    pan: { ...S.pan }, smudge: S.smudge, broken: S.broken,
+  });
+
   let lastKey = '';
   let frame = 0, fullTimer = 0;
   function renderView() {
@@ -237,16 +250,11 @@ export function initScope(root) {
     const key = [light, S.onStage, S.obj, S.rot.toFixed(2), S.analyzer, S.pan.x.toFixed(4), S.pan.y.toFixed(4), S.smudge, S.broken].join('|');
     const canvas = $('viewCanvas');
     const err = focusError();
-    // 초점이 맞아도 렌즈 해상도 때문에 아주 살짝 부드럽다 (0.45 화소)
-    const blur = S.onStage === null ? 0 : 0.45 + Math.min(10, Math.max(0, err - 0.3) * 2.2);
+    const blur = blurPx(err);
     canvas.style.filter = blur > 0.05 ? `blur(${(blur * canvas.clientWidth / 420).toFixed(2)}px)` : 'none';
     if (key === lastKey) return;
     lastKey = key;
-    const st = {
-      section: S.onStage !== null ? section(S.onStage) : null,
-      obj: objective().mag, rotDeg: S.rot, analyzer: S.analyzer, light,
-      pan: { ...S.pan }, smudge: S.smudge, broken: S.broken,
-    };
+    const st = viewState(light);
     // 돌리거나 움직이는 동안은 거칠게 빨리, 멈추면 선명하게 다시 그린다
     cancelAnimationFrame(frame);
     clearTimeout(fullTimer);
@@ -272,6 +280,8 @@ export function initScope(root) {
   }
 
   function render() {
+    const n = shotCount();
+    $('bookCount').hidden = n === 0; $('bookCount').textContent = n;
     const lvl = lit() ? LIGHT[S.dim] : 0;
     $('sc-lamp').setAttribute('opacity', lvl);
     $('sc-halo').setAttribute('opacity', lvl * 0.9);
@@ -431,6 +441,51 @@ export function initScope(root) {
   });
   view.addEventListener('pointercancel', endPan);
 
+  // 사진 찍기: 지금 시야(흐림 포함)에 축척 막대를 넣어 기록지에 붙인다
+  const SCALE = { 4: [1, '1 mm'], 10: [0.5, '0.5 mm'], 40: [0.1, '100 µm'] };
+  function snapshot() {
+    if (S.onStage === null) { toast('tip', '재물대에 박편이 없어요. 박편을 올린 뒤 찍어 보세요.'); return; }
+    if (!lit()) { toast('tip', '빛이 없어 찍을 수 없어요. 전원과 밝기를 확인하세요.'); return; }
+    if (shotCount() >= MAX_SHOTS) { addShot(null); return; }
+    // 거친 미리보기가 아니라 선명한 화면을 찍는다
+    cancelAnimationFrame(frame); clearTimeout(fullTimer);
+    eye.render(viewState(LIGHT[S.dim]), 1);
+    const N = eye.N, c = document.createElement('canvas');
+    c.width = c.height = N;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, N, N);
+    ctx.save();
+    ctx.beginPath(); ctx.arc(N / 2, N / 2, N / 2, 0, Math.PI * 2); ctx.clip();
+    const b = blurPx();
+    if (b > 0.05) ctx.filter = `blur(${b.toFixed(2)}px)`;
+    ctx.drawImage(eye.canvas, 0, 0);
+    ctx.restore();
+    ctx.filter = 'none';
+    // 축척 막대
+    const mag = objective().mag, [mm, label] = SCALE[mag];
+    const len = mm / eye.fovMM(mag) * N, x1 = N * 0.66, y1 = N * 0.84;
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(x1 - 8, y1 - 24, len + 16, 34);
+    ctx.fillStyle = '#fff'; ctx.fillRect(x1, y1, len, 5);
+    ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(label, x1 + len / 2, y1 - 7);
+    ctx.textAlign = 'left'; ctx.font = 'bold 13px sans-serif';
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(N * 0.16, N * 0.12, 44, 22);
+    ctx.fillStyle = '#fff'; ctx.fillText(S.analyzer ? 'XPL' : 'PPL', N * 0.16 + 9, N * 0.12 + 16);
+    const focus = inFocus();
+    const ok = addShot({
+      img: c.toDataURL('image/jpeg', 0.88), rock: ROCKS[S.onStage].name, mag: mag * 10,
+      nicol: S.analyzer ? '직교니콜' : '개방니콜', rot: Math.round(((S.rot % 360) + 360) % 360), focus, time: Date.now(),
+    });
+    lastKey = '';
+    if (!ok) return;
+    S.snaps++;
+    const v = $('view'); v.classList.remove('flash'); void v.offsetWidth; v.classList.add('flash');
+    okToast(`📷 기록지에 ${shotCount()}번 사진을 붙였어요. 「기록지」를 눌러 본 것을 적어 보세요.`);
+    if (!focus) toast('tip', '초점이 맞지 않은 사진이에요. 초점을 맞추고 다시 찍으면 더 좋아요.');
+    update();
+  }
+  $('snapBtn').addEventListener('click', snapshot);
+  $('bookBtn').addEventListener('click', openNotebook);
+
   function identify() {
     if (!lit() || S.onStage === null) return;
     if (!inFocus()) { toast('tip', '초점을 먼저 맞춰야 광물을 알아볼 수 있어요.'); return; }
@@ -444,13 +499,14 @@ export function initScope(root) {
 
   // 키보드
   document.addEventListener('keydown', e => {
-    if (S.scene !== 'scope' || e.target.closest('dialog, button, input')) return;
+    if (S.scene !== 'scope' || e.target.closest('dialog, button, input, textarea') || document.querySelector('dialog[open]')) return;
     const k = e.key;
     if (k === 'ArrowLeft') rotate(e.shiftKey ? -1 : -5);
     else if (k === 'ArrowRight') rotate(e.shiftKey ? 1 : 5);
     else if (k === 'ArrowUp') moveStage(e.shiftKey ? FINE : COARSE, !e.shiftKey);
     else if (k === 'ArrowDown') moveStage(e.shiftKey ? -FINE : -COARSE, !e.shiftKey);
     else if (k === 'a' || k === 'A') toggleAnalyzer();
+    else if (k === 'c' || k === 'C') snapshot();
     else if (k === '1' || k === '2' || k === '3') setObjective(+k - 1);
     else return;
     e.preventDefault();

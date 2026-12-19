@@ -18,7 +18,7 @@ export const MESSAGES = {
   lensPaperTip: { level: 'tip',  text: '렌즈 닦는 종이는 렌즈나 박편을 닦을 때 써요. 휴지는 흠집을 낼 수 있어요.' },
   loupeTip:     { level: 'tip',  text: '박편을 들고 돋보기를 누르면 맨눈 관찰을 할 수 있어요.' },
   loupeLook:    { level: 'tip',  text: '돋보기로 본 {rock} 박편: {about}' },
-  sheetTip:     { level: 'tip',  text: '관찰 기록지: 개방니콜과 직교니콜에서 본 모습을 나란히 그려요. (준비 중)' },
+  sheetTip:     { level: 'tip',  text: '박편을 든 채로는 기록지를 펼칠 수 없어요. 박편을 먼저 내려놓으세요.' },
   tooBright:    { level: 'tip',  text: '너무 밝으면 눈이 부셔요. 관찰할 때는 알맞게 조절하세요.' },
 
   // --- 현미경 조작 ---

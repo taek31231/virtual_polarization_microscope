@@ -21,6 +21,7 @@
     </nav>
     <div class="actions">
       <button id="btnCleanup" class="primary" hidden>관찰 끝내고 정리하기</button>
+      <button id="btnBook">관찰 기록지</button>
       <button id="btnHelp">도움말</button>
       <button id="btnReview">돌아보기</button>
       <button id="btnRestart">처음부터</button>
@@ -70,6 +71,25 @@
   </div>
 </dialog>
 
+<dialog id="notebook" class="card xwide">
+  <div class="nbHead">
+    <h2>관찰 기록지</h2>
+    <label>이름 <input id="nbName" maxlength="20" autocomplete="off"></label>
+    <label>학반·번호 <input id="nbClass" maxlength="20" autocomplete="off" placeholder="예: 2-3, 15번"></label>
+    <span class="nbCount" id="nbCount"></span>
+  </div>
+  <p class="sub">현미경에서 찍은 시야 사진마다 본 것을 적어요. 적은 내용은 이 브라우저에 자동으로 저장돼요.</p>
+  <div class="nbShots" id="nbShots"></div>
+  <label class="nbSum">종합 정리 — 이 암석은 무엇이고, 어떤 관찰 근거로 그렇게 생각하나요?
+    <textarea id="nbSummary" rows="4" placeholder="예: 직교니콜에서 줄무늬 쌍정이 있는 사장석과 화려한 간섭색의 감람석이 보이고, 알갱이가 작은 바탕에 큰 결정이 박혀 있어 반상 조직의 현무암이라고 생각한다."></textarea>
+  </label>
+  <div class="btns">
+    <button id="nbPrint" class="primary">인쇄 · PDF로 저장</button>
+    <button id="nbClear">모두 지우기</button>
+    <button id="nbClose">닫기</button>
+  </div>
+</dialog>
+
 <dialog id="help" class="card wide">
   <h2>조작 방법</h2>
   <ul class="helpList">
@@ -79,6 +99,7 @@
     <li><b>회전대</b>: ⟲ ⟳ 버튼, 또는 재물대를 좌우로 끌어요. (← →, 1°씩은 Shift)</li>
     <li><b>분석기</b>: 경통 옆 A 슬라이더를 누르면 넣고 빼요. (A 키)</li>
     <li><b>박편 옮기기</b>: 접안 시야를 끌어요. 끌지 않고 살짝 누르면 십자선 가운데 광물의 이름과 특징을 알려줘요.</li>
+    <li><b>사진 찍기</b>: 시야 오른쪽 📷 버튼(또는 C 키)을 누르면 지금 시야가 축척 막대와 함께 관찰 기록지에 붙어요. 위쪽 「관찰 기록지」에서 사진마다 설명을 적고 인쇄·PDF로 저장해요.</li>
     <li><b>옆에서 본 간격</b>: 대물렌즈와 박편 사이 거리예요. 빨간색이면 너무 가까워요.</li>
   </ul>
   <div class="btns"><button id="helpClose" class="primary">닫기</button></div>

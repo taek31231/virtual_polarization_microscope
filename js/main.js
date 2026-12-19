@@ -4,6 +4,7 @@ import { initLab } from './lab-scene.js';
 import { initScope } from './scope-scene.js';
 import { PHASES, stepStates, nextStep } from './guide.js';
 import { say, once, okToast, banner, openReview, resetFeedback } from './feedback.js';
+import { initNotebook, openNotebook } from './notebook.js';
 
 const $ = id => document.getElementById(id);
 
@@ -78,11 +79,13 @@ $('tabScope').onclick = () => {
 $('hudGo').onclick = () => $('tabScope').onclick();
 $('btnCleanup').onclick = () => { S.phase = 'cleanup'; okToast('이제 정리할 차례예요. 할 일 목록을 따라 해 보세요.'); update(); };
 $('btnReview').onclick = openReview;
+$('btnBook').onclick = openNotebook;
+initNotebook();
 $('btnHelp').onclick = () => $('help').showModal();
 $('helpClose').onclick = () => $('help').close();
 $('reviewClose').onclick = () => $('review').close();
 const restart = () => { $('review').close(); resetFeedback(); resetState(); go('lab'); };
-$('btnRestart').onclick = () => { if (confirm('처음부터 다시 시작할까요? 지금까지의 기록이 지워져요.')) restart(); };
+$('btnRestart').onclick = () => { if (confirm('처음부터 다시 시작할까요? 조작 기록이 지워져요. (관찰 기록지는 그대로 남아요)')) restart(); };
 $('reviewRestart').onclick = restart;
 
 go('lab');

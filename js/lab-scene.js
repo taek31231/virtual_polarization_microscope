@@ -3,6 +3,7 @@ import { LAB_SVG } from './lab-svg.js';
 import { S, update, LIGHT } from './state.js';
 import { ROCKS } from './thin-sections.js';
 import { say, okToast } from './feedback.js';
+import { openNotebook } from './notebook.js';
 
 const CORD_START = { x: 1084, y: 452 };
 const PLUG_HOME = { x: 812, y: 462 };
@@ -218,7 +219,7 @@ export function initLab(root, { goScope }) {
     if (S.held !== null) say('loupeLook', { rock: ROCKS[S.held].name, about: ROCKS[S.held].about });
     else say('loupeTip');
   });
-  $('sheet').addEventListener('click', () => say('sheetTip'));
+  $('sheet').addEventListener('click', () => { if (S.held !== null) { say('sheetTip'); return; } openNotebook(); });
 
   $('stageHot').addEventListener('click', e => {
     e.stopPropagation();
