@@ -15,6 +15,9 @@ export const LAB_SVG = `
     <linearGradient id="benchTop" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#3a4350"/><stop offset="1" stop-color="#262d36"/>
     </linearGradient>
+    <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1f3f5"/><stop offset="1" stop-color="#fbfcfd"/>
+    </linearGradient>
     <linearGradient id="cab" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#c3c8cf"/><stop offset="1" stop-color="#aab0b8"/>
     </linearGradient>
@@ -38,31 +41,56 @@ export const LAB_SVG = `
     </filter>
   </defs>
 
-  <!-- ===== 벽 ===== -->
-  <rect width="1280" height="480" fill="url(#tiles)"/>
-  <rect y="430" width="1280" height="50" fill="#c8e4ea" opacity=".55"/>
-
-  <!-- 상부 수납장 -->
-  <g filter="url(#shadow)">
-    <rect x="300" y="18" width="700" height="130" rx="6" fill="url(#metal)" stroke="#59616c" stroke-width="3"/>
-    <g fill="url(#glass)" stroke="#59616c" stroke-width="2.5">
-      <rect x="314" y="30" width="128" height="106"/><rect x="452" y="30" width="128" height="106"/>
-      <rect x="590" y="30" width="128" height="106"/><rect x="728" y="30" width="128" height="106"/>
-      <rect x="866" y="30" width="122" height="106"/>
+  <!-- ===== 지구과학실: 모둠 책상에 앉아 창문 쪽을 바라본 모습 ===== -->
+  <!-- 벽 -->
+  <rect width="1280" height="420" fill="#ecebe6"/>
+  <!-- 나무틀 창문 3칸 (밖은 초록빛 건물) -->
+  <g>
+    <rect x="-10" y="-10" width="1020" height="280" fill="#a5672f"/>
+    <g fill="#8fcbc2">
+      <rect x="14" y="0" width="140" height="120"/><rect x="166" y="0" width="140" height="120"/>
+      <rect x="350" y="0" width="140" height="120"/><rect x="502" y="0" width="140" height="120"/>
+      <rect x="686" y="0" width="140" height="120"/><rect x="838" y="0" width="150" height="120"/>
     </g>
-    <g stroke="#fff" stroke-width="7" opacity=".7" stroke-linecap="round">
-      <path d="M340 120 L390 45"/><path d="M478 120 L528 45"/><path d="M616 120 L666 45"/><path d="M754 120 L804 45"/><path d="M890 120 L940 45"/>
+    <g fill="#7ab9b0">
+      <rect x="14" y="134" width="140" height="122"/><rect x="166" y="134" width="140" height="122"/>
+      <rect x="350" y="134" width="140" height="122"/><rect x="502" y="134" width="140" height="122"/>
+      <rect x="686" y="134" width="140" height="122"/><rect x="838" y="134" width="150" height="122"/>
     </g>
+    <!-- 창밖 건물 줄무늬 -->
+    <g stroke="#a9d8d0" stroke-width="3" opacity=".7">
+      <path d="M14 40H306 M14 80H306 M350 40H642 M350 80H642 M686 40H988 M686 80H988"/>
+      <path d="M14 176H306 M14 216H306 M350 176H642 M350 216H642 M686 176H988 M686 216H988"/>
+    </g>
+    <g stroke="#fff" stroke-width="6" opacity=".35" stroke-linecap="round">
+      <path d="M40 110 L100 20"/><path d="M380 110 L440 20"/><path d="M716 110 L776 20"/><path d="M60 246 L120 150"/><path d="M528 246 L588 150"/>
+    </g>
+    <!-- 기둥 -->
+    <rect x="312" y="-10" width="32" height="280" fill="#dedcd3"/><rect x="648" y="-10" width="32" height="280" fill="#dedcd3"/>
   </g>
-
+  <!-- 오른쪽 모서리: 앞쪽 벽의 흰 유리 수납장 -->
+  <g>
+    <polygon points="1000,0 1280,0 1280,420 1000,330" fill="#f2f4f5"/>
+    <polygon points="1010,6 1280,-20 1280,190 1010,196" fill="#e3ecef" stroke="#c9d1d6" stroke-width="2"/>
+    <g stroke="#c9d1d6" stroke-width="2"><path d="M1100 0 V193 M1190 -8 V191"/></g>
+    <polygon points="1010,206 1280,202 1280,420 1010,326" fill="#fafbfb" stroke="#d9dce1" stroke-width="2"/>
+    <g stroke="#d9dce1" stroke-width="2"><path d="M1100 205 V357 M1190 203 V390"/></g>
+    <g fill="#aab1ba"><rect x="1050" y="250" width="6" height="18"/><rect x="1140" y="250" width="6" height="18"/><rect x="1232" y="250" width="6" height="18"/></g>
+  </g>
+  <!-- 창가 실험대 (흰 상판) -->
+  <rect x="0" y="262" width="1004" height="16" fill="#fbfcfd"/>
+  <rect x="0" y="278" width="1004" height="80" fill="#e6e9ed"/>
+  <rect x="0" y="276" width="1004" height="3" fill="#d4d8de"/>
+  <!-- 개수대 수도꼭지 -->
+  <g transform="translate(560 262)"><rect x="-4" y="-34" width="8" height="34" fill="#b9c0c9"/><path d="M0 -34 Q0 -44 18 -44 L22 -40" stroke="#b9c0c9" stroke-width="7" fill="none" stroke-linecap="round"/></g>
   <!-- 안전 표지 (보안경 착용) -->
-  <g transform="translate(34 28)">
+  <g transform="translate(623 22)">
     <rect width="82" height="82" rx="10" fill="#1a8a46" stroke="#0e5a2d" stroke-width="3"/>
     <rect x="8" y="8" width="66" height="66" rx="6" fill="none" stroke="#fff" stroke-width="2"/>
     <path d="M18 40 q0 -12 12 -12 h22 q12 0 12 12 v4 q0 10 -10 10 h-6 l-4 -6 h-6 l-4 6 h-6 q-10 0 -10 -10z" fill="#fff"/>
     <circle cx="31" cy="42" r="7" fill="#1a8a46"/><circle cx="51" cy="42" r="7" fill="#1a8a46"/>
   </g>
-  <g class="label" transform="translate(34 118)"><rect width="82" height="26" rx="13"/><text x="41" y="18" text-anchor="middle" style="font-size:13px">보안 수칙</text></g>
+  <g class="label" transform="translate(623 110)"><rect width="82" height="26" rx="13"/><text x="41" y="18" text-anchor="middle" style="font-size:13px">보안경 착용</text></g>
 
   <!-- 실험 수칙 게시판 -->
   <g transform="translate(1046 32)" filter="url(#shadow)">
@@ -78,53 +106,73 @@ export const LAB_SVG = `
     </g>
   </g>
 
-  <!-- 암석 표본 선반 -->
+  <!-- 빨간 암석·화석 표본 액자 (창가 실험대 위) -->
   <g>
-    <rect x="50" y="300" width="380" height="14" rx="3" fill="#4a5360"/>
-    <rect x="62" y="314" width="10" height="26" fill="#6b7380"/><rect x="408" y="314" width="10" height="26" fill="#6b7380"/>
-    <!-- 화강암 -->
-    <g transform="translate(80 248)">
-      <path d="M4 52 L0 30 L14 8 L44 2 L70 14 L78 40 L70 52z" fill="#e7dcd2" stroke="#7d746c" stroke-width="2"/>
-      <g fill="#2b2b2b"><circle cx="20" cy="22" r="3"/><circle cx="50" cy="30" r="2.6"/><circle cx="36" cy="42" r="2.2"/><circle cx="62" cy="20" r="2"/></g>
-      <g fill="#e9a8a0"><circle cx="30" cy="30" r="4"/><circle cx="58" cy="42" r="3.5"/><circle cx="16" cy="40" r="3"/></g>
-      <g fill="#fafafa"><circle cx="44" cy="16" r="3"/><circle cx="40" cy="34" r="2.5"/></g>
-    </g>
-    <!-- 현무암 -->
-    <g transform="translate(190 256)">
-      <path d="M2 44 L6 14 L28 2 L60 8 L74 30 L66 44z" fill="#3d4146" stroke="#1d2024" stroke-width="2"/>
-      <g fill="#24272b"><circle cx="22" cy="22" r="2.5"/><circle cx="44" cy="28" r="3"/><circle cx="56" cy="18" r="2"/><circle cx="32" cy="36" r="2"/></g>
-    </g>
-    <!-- 편마암 -->
-    <g transform="translate(300 250)">
-      <path d="M2 50 L4 18 L24 4 L64 6 L84 24 L80 50z" fill="#d9d4cc" stroke="#6e675e" stroke-width="2"/>
-      <g stroke="#3a3632" stroke-width="4" fill="none" stroke-linecap="round">
-        <path d="M8 20 C26 14 44 26 80 20"/><path d="M6 34 C30 28 50 42 82 34"/><path d="M8 46 C30 42 52 50 78 46" stroke-width="3"/>
-      </g>
-    </g>
-    <g class="label" transform="translate(170 266) translate(0 50)"><rect width="110" height="24" rx="12"/><text x="55" y="17" text-anchor="middle" style="font-size:13px">암석 표본</text></g>
+    <rect x="40" y="150" width="140" height="114" rx="3" fill="#7a5a3a"/><rect x="46" y="156" width="128" height="102" fill="#b3242c"/>
+    <rect x="54" y="164" width="13" height="12" rx="2" fill="#d8c3a5"/>
+    <rect x="78" y="164" width="16" height="9" rx="2" fill="#a39486"/>
+    <rect x="102" y="164" width="14" height="12" rx="2" fill="#6f665e"/>
+    <rect x="126" y="164" width="15" height="13" rx="2" fill="#e5dccb"/>
+    <rect x="150" y="164" width="16" height="8" rx="2" fill="#efe7d9"/>
+    <rect x="54" y="188" width="16" height="8" rx="2" fill="#efe7d9"/>
+    <rect x="78" y="188" width="18" height="11" rx="2" fill="#bfa98a"/>
+    <rect x="102" y="188" width="14" height="12" rx="2" fill="#8c8279"/>
+    <rect x="126" y="188" width="13" height="9" rx="2" fill="#d8c3a5"/>
+    <rect x="150" y="188" width="17" height="11" rx="2" fill="#a39486"/>
+    <rect x="54" y="212" width="16" height="14" rx="2" fill="#a39486"/>
+    <rect x="78" y="212" width="16" height="11" rx="2" fill="#6f665e"/>
+    <rect x="102" y="212" width="15" height="13" rx="2" fill="#e5dccb"/>
+    <rect x="126" y="212" width="18" height="9" rx="2" fill="#efe7d9"/>
+    <rect x="150" y="212" width="13" height="13" rx="2" fill="#bfa98a"/>
+    <rect x="54" y="236" width="13" height="14" rx="2" fill="#bfa98a"/>
+    <rect x="78" y="236" width="16" height="11" rx="2" fill="#8c8279"/>
+    <rect x="102" y="236" width="17" height="8" rx="2" fill="#d8c3a5"/>
+    <rect x="126" y="236" width="17" height="14" rx="2" fill="#a39486"/>
+    <rect x="150" y="236" width="12" height="9" rx="2" fill="#6f665e"/>
+    <rect x="190" y="150" width="140" height="114" rx="3" fill="#7a5a3a"/><rect x="196" y="156" width="128" height="102" fill="#b3242c"/>
+    <rect x="204" y="164" width="18" height="12" rx="2" fill="#d8c3a5"/>
+    <rect x="228" y="164" width="12" height="10" rx="2" fill="#a39486"/>
+    <rect x="252" y="164" width="18" height="8" rx="2" fill="#6f665e"/>
+    <rect x="276" y="164" width="18" height="14" rx="2" fill="#e5dccb"/>
+    <rect x="300" y="164" width="14" height="11" rx="2" fill="#efe7d9"/>
+    <rect x="204" y="188" width="16" height="13" rx="2" fill="#efe7d9"/>
+    <rect x="228" y="188" width="15" height="13" rx="2" fill="#bfa98a"/>
+    <rect x="252" y="188" width="18" height="11" rx="2" fill="#8c8279"/>
+    <rect x="276" y="188" width="15" height="13" rx="2" fill="#d8c3a5"/>
+    <rect x="300" y="188" width="18" height="12" rx="2" fill="#a39486"/>
+    <rect x="204" y="212" width="15" height="9" rx="2" fill="#a39486"/>
+    <rect x="228" y="212" width="14" height="8" rx="2" fill="#6f665e"/>
+    <rect x="252" y="212" width="12" height="9" rx="2" fill="#e5dccb"/>
+    <rect x="276" y="212" width="15" height="9" rx="2" fill="#efe7d9"/>
+    <rect x="300" y="212" width="14" height="13" rx="2" fill="#bfa98a"/>
+    <rect x="204" y="236" width="15" height="14" rx="2" fill="#bfa98a"/>
+    <rect x="228" y="236" width="17" height="14" rx="2" fill="#8c8279"/>
+    <rect x="252" y="236" width="14" height="11" rx="2" fill="#d8c3a5"/>
+    <rect x="276" y="236" width="16" height="14" rx="2" fill="#a39486"/>
+    <rect x="300" y="236" width="15" height="12" rx="2" fill="#6f665e"/>
+  </g>
+  <g class="label" transform="translate(135 272)"><rect width="100" height="24" rx="12"/><text x="50" y="17" text-anchor="middle" style="font-size:13px">암석 표본</text></g>
+
+  <!-- 맞은편 의자 (빈자리, 남색) -->
+  <g fill="#2b3a67">
+    <g transform="translate(150 0)"><rect x="0" y="296" width="120" height="70" rx="12" fill="#22305a"/><rect x="-6" y="350" width="132" height="40" rx="8"/></g>
+    <g transform="translate(560 0)"><rect x="0" y="296" width="120" height="70" rx="12" fill="#22305a"/><rect x="-6" y="350" width="132" height="40" rx="8"/></g>
   </g>
 
+  <!-- ===== 모둠 책상 (흰 상판) ===== -->
+  <rect x="0" y="388" width="1280" height="332" fill="url(#deskTop)"/>
+  <rect x="0" y="384" width="1280" height="6" fill="#d6dade"/>
+  <rect x="0" y="436" width="1280" height="2" fill="#dde1e5"/>
+  <!-- 책상 위 콘센트 박스 -->
   <!-- 벽 콘센트 -->
   <g id="outlet" transform="translate(752 372)">
+    <path d="M-6 58 L-6 66 L84 66 L84 58 Z" fill="#c9ced6"/>
     <rect width="78" height="58" rx="8" fill="#fbfbfb" stroke="#8d949e" stroke-width="2.5"/>
     <circle cx="39" cy="29" r="19" fill="#eef0f2" stroke="#a6adb6" stroke-width="2"/>
     <circle cx="32" cy="29" r="3.3" fill="#3a3f46"/><circle cx="46" cy="29" r="3.3" fill="#3a3f46"/>
     <circle id="outletRing" cx="39" cy="29" r="30" fill="none" stroke="#ffd34d" stroke-width="4" stroke-dasharray="7 5" opacity="0"/>
   </g>
   <g class="label" transform="translate(752 342)"><rect width="78" height="24" rx="12"/><text x="39" y="17" text-anchor="middle" style="font-size:13px">콘센트</text></g>
-
-  <!-- ===== 실험대 ===== -->
-  <rect x="0" y="472" width="1280" height="34" fill="url(#benchTop)"/>
-  <rect x="0" y="472" width="1280" height="4" fill="#56606d"/>
-  <rect x="20" y="506" width="1240" height="180" fill="url(#cab)"/>
-  <g stroke="#7f8790" stroke-width="2.5" fill="none">
-    <path d="M330 506V686 M640 506V686 M950 506V686"/>
-  </g>
-  <g fill="#5b636e">
-    <rect x="140" y="528" width="80" height="8" rx="4"/><rect x="450" y="528" width="80" height="8" rx="4"/>
-    <rect x="760" y="528" width="80" height="8" rx="4"/><rect x="1070" y="528" width="80" height="8" rx="4"/>
-  </g>
-  <rect y="686" width="1280" height="34" fill="#b9bec5"/>
 
   <!-- 관찰 기록지 + 색연필 -->
   <g id="sheet" class="hot" transform="translate(70 446) rotate(-4)">

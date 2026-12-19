@@ -20,8 +20,17 @@ const SVG = `
     <radialGradient id="scGlow"><stop offset="0" stop-color="#fff7c2"/><stop offset=".5" stop-color="#ffe680" stop-opacity=".5"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient>
     <filter id="scShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".25"/></filter>
   </defs>
-  <rect width="1280" height="720" fill="url(#scWall)"/>
-  <rect y="650" width="1280" height="70" fill="#2f3640"/><rect y="650" width="1280" height="4" fill="#56606d"/>
+  <rect width="1280" height="720" fill="#ecebe6"/>
+  <!-- 뒤쪽 창문 (가까이 다가가 흐릿하게 보이는 지구과학실 창가) -->
+  <g opacity=".55">
+    <rect x="-10" y="-10" width="1300" height="330" fill="#a5672f"/>
+    <g fill="#9fd3cb"><rect x="20" y="0" width="190" height="140"/><rect x="226" y="0" width="190" height="140"/><rect x="470" y="0" width="190" height="140"/><rect x="676" y="0" width="190" height="140"/><rect x="920" y="0" width="190" height="140"/><rect x="1126" y="0" width="170" height="140"/></g>
+    <g fill="#8fcbc2"><rect x="20" y="156" width="190" height="150"/><rect x="226" y="156" width="190" height="150"/><rect x="470" y="156" width="190" height="150"/><rect x="676" y="156" width="190" height="150"/><rect x="920" y="156" width="190" height="150"/><rect x="1126" y="156" width="170" height="150"/></g>
+    <rect x="424" y="-10" width="38" height="330" fill="#dedcd3"/><rect x="874" y="-10" width="38" height="330" fill="#dedcd3"/>
+  </g>
+  <rect y="320" width="1280" height="24" fill="#f4f5f6" opacity=".8"/>
+  <!-- 모둠 책상 (흰 상판) -->
+  <rect y="650" width="1280" height="70" fill="#f1f3f5"/><rect y="650" width="1280" height="4" fill="#d6dade"/>
 
   <!-- 접안 시야 테두리 -->
   <circle cx="935" cy="318" r="286" fill="#15181c" filter="url(#scShadow)"/>
@@ -168,7 +177,7 @@ const SVG = `
     <text id="sc-rotText" x="122" y="23" text-anchor="middle" style="font-size:15px;font-weight:700" fill="#1f2933">회전대 0°</text>
     <g id="sc-rotR" class="hot btn" transform="translate(200 0)"><rect width="44" height="34" rx="7"/><text x="22" y="24" text-anchor="middle">⟳</text></g>
   </g>
-  <text x="300" y="686" class="sc-small" style="fill:#c9d1db">재물대를 좌우로 끌어도 돌아가요 · 시야를 끌면 박편이 움직이고, 살짝 누르면 십자선 가운데 광물을 알려줘요</text>
+  <text x="300" y="686" class="sc-small" style="fill:#4b5563">재물대를 좌우로 끌어도 돌아가요 · 시야를 끌면 박편이 움직이고, 살짝 누르면 십자선 가운데 광물을 알려줘요</text>
 </svg>`;
 
 const VIEW_HTML = `
